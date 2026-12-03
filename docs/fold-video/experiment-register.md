@@ -2775,3 +2775,9 @@ Hypothese: zonder de falende JWM-stap kan het ingebouwde bureaublad via de besta
 ### RedMagic 12 Pro — zichtbare Wine-uitvoer met Kladblok (3 december 2026)
 
 Hypothese: een eenvoudig Windows-programma levert beeld zodra de falende JWM-stap is uitgeschakeld, ook als GTA zelf nog faalt. Via GameHubs Run program de met Proton 11 meegeleverde ARM64-versie van Notepad gebruikt. Zelfde profiel, Disable window manager aan. De configuratiedownload duurde circa 32 s. Om 12:00:50 initialiseert de Vulkan-renderer, daarna rapporteert GameHub onder meer een proces met status 5 en valt terug naar de titelpagina. Geen zichtbaar Kladblok-venster vastgesteld. De start van Wine-diensten alleen is dus nog geen werkende zichtbare PC Engine. Beslissing: één gerichte diagnose van verbinding en foutuitvoer rond JWM, het eerste geïdentificeerde falende proces.
+
+### RedMagic 12 Pro — X11-adresconflict met Termux:X11 (3 december 2026)
+
+Hypothese: JWM komt niet bij het eigen GameHub-bureaublad. In een korte gerichte trace van JWM met windowmanager aan meldt het proces om 12:03:55 Failed to inject process. Direct daarop verbindt het met het abstracte X11-adres van de actieve Termux:X11-sessie op display :0. Die verbinding krijgt EACCES, gevolgd door exitstatus 1. De socketlijst toont twee luisterende servers: Termux:X11 op zijn eigen tmp/.X11-unix/X0 en de GameHub PC Engine op zijn eigen tmp/.X11-unix/X0. De expliciete GameHub-socket bestaat als zowel pad- als abstract adres. De Linux-sessie en Android-beveiliging zijn niet gewijzigd.
+
+Beslissing: via de per-game omgevingsvariabele DISPLAY de GameHub-client expliciet naar zijn eigen socket sturen en het bureaublad opnieuw controleren met JWM aan. Daarmee testen we de gemeten route zonder Termux:X11 te stoppen.
