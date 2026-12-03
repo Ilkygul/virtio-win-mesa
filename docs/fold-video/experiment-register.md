@@ -2781,3 +2781,9 @@ Hypothese: een eenvoudig Windows-programma levert beeld zodra de falende JWM-sta
 Hypothese: JWM komt niet bij het eigen GameHub-bureaublad. In een korte gerichte trace van JWM met windowmanager aan meldt het proces om 12:03:55 Failed to inject process. Direct daarop verbindt het met het abstracte X11-adres van de actieve Termux:X11-sessie op display :0. Die verbinding krijgt EACCES, gevolgd door exitstatus 1. De socketlijst toont twee luisterende servers: Termux:X11 op zijn eigen tmp/.X11-unix/X0 en de GameHub PC Engine op zijn eigen tmp/.X11-unix/X0. De expliciete GameHub-socket bestaat als zowel pad- als abstract adres. De Linux-sessie en Android-beveiliging zijn niet gewijzigd.
 
 Beslissing: via de per-game omgevingsvariabele DISPLAY de GameHub-client expliciet naar zijn eigen socket sturen en het bureaublad opnieuw controleren met JWM aan. Daarmee testen we de gemeten route zonder Termux:X11 te stoppen.
+
+### RedMagic 12 Pro — GameHub-bureaublad werkt naast Termux:X11 (3 december 2026)
+
+Hypothese: een expliciete eigen socket omzeilt het conflict in X11-adreskeuze. In GameHub PC Engine > General > Environment variables alleen DISPLAY toegevoegd met het pad naar de bestaande GameHub-X11-socket. JWM weer ingeschakeld; proton11.0-arm64x, rutabaga-26.10.30, DXVK en resolutie zoals voor de proef. Termux:X11 bleef actief.
+
+GameHub-startlog toont disableWM=false en de verwachte DISPLAY-waarde. De JWM-trace om 12:09:57 toont geslaagde verbindingen naar GameHubs X0 en windowmanager-socket V0. Het ingebouwde Wine-bureaublad met taakbalk en bestandsbeheerder was daadwerkelijk zichtbaar. Het aantal framebuffer-redraws liep op van 18 naar 62. Beslissing: de per-game DISPLAY-instelling behouden en GTA met deze basisconfiguratie via de bibliotheek starten. Dit is bureaubladbewijs, nog geen FPS-meting in GTA.
