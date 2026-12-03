@@ -2731,3 +2731,9 @@ GameHub bevestigde isCustomDriver=false. Android-log van 11:26:33 toont Qualcomm
 Hypothese: de Wine-versie van de werkende Fold-configuratie omzeilt de opstartblokkade op de RedMagic. Via GameHub 6.3.2 alleen de compatibiliteitslaag gewijzigd van proton11.0-arm64x naar proton10.0-arm64x-2. Rutabaga-26.10.30, DXVK v2.6.2-1-async en 1280×720 aangehouden. Scenario: GTA via Play Now openen en ten minste 60 s op spelbeeld wachten.
 
 Het GameHub-startlog bevestigt Proton 10 en de bedoelde grafische configuratie. De X11/Vulkan-renderer initialiseert op de Adreno 850. Een opstartproces gaf om 11:29:48 status 1. Na 70 s stonden clientPresents en directPresents nog op 0, met Game starting zichtbaar. De SHA-256 van het overgezette savebestand was byte-identiek met de Fold. Proton 11 is teruggezet. Beslissing: geen winst van Proton 10 aangetoond en geen verdere blinde driverwissel. Een afzonderlijke controle van het Wine-bureaublad en de startlog kan het gedeelde opstartpad van een GTA-specifieke fout onderscheiden.
+
+### RedMagic 12 Pro — afzonderlijke Wine-bureaubladcontrole (3 december 2026)
+
+Hypothese: een schoon virtueel bureaublad scheidt een algemene PC Engine-opstartfout van een GTA-specifieke fout. Op GameHub 6.3.2 met de herstelde proton11.0-arm64x en rutabaga-26.10.30 het ingebouwde Enter virtual desktop gebruikt. Tijdelijk Wine-debugparameter +seh voor lokale diagnose.
+
+Het scherm bleef op Entering desktop. Android-log van 11:32:27 toont opnieuw een geïnitialiseerde Vulkan-renderer en een opstartproces met exitstatus 1. Na 65 s waren clientPresents en directPresents nog 0. De lokale Wine-debugparameter leverde geen concrete uitzondering op; hij is weer gewist. De fout treedt dus ook op zonder GTA te starten. Beslissing: eerst de x64-compatibiliteitslaag afzonderlijk proberen als alternatief voor de twee geteste ARM64X-runtimes. Geen GPU-prestatiemeting zonder spelbeeld.
