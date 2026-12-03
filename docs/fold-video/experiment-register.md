@@ -2923,3 +2923,6 @@ QEMU startte vanuit de eigen Termux-appcontext en kon de mappen van de werkende 
 
 #### Aanvulling op netwerkcontrole
 De 8 GiB-gast begon daarna verkeer te versturen vanaf `10.77.0.100`, het bij de Fold gebruikte NAT-subnet. Hiermee is verkeer over de Windows virtio-net-adapter bevestigd. De bestaande Windows-SSH-dienst gaf bij de eerste gekoppelde loopbackproef nog geen verbinding. Het gebruikersbureaublad en internettoegang blijven onbevestigd.
+
+#### Aanvulling op de gewone Windows-aanmelding
+Na verder wachten verscheen de Windows-melding `The service did not respond to the start or control request in a timely fashion`. Dit verklaart een concreet deel van de aanmeldblokkade. Een herhaalde SSH-koppeling gaf geen Windows-ssh-sessie, terwijl QEMU wel DNS-verkeer vanaf de gast zag. Tijdelijke SSH-forward verwijderd. Volgende diagnostische stap is het Windows-systeemlog alleen-lezen uitlezen uit een punt-in-tijd-kopie om de betrokken service vast te stellen, vóór enige wijziging aan Windows.
