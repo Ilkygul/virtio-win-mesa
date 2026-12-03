@@ -2761,3 +2761,9 @@ Via de algemene opslaginstellingen 7,3 MB cache gewist en 0 B bevestigd. Het bes
 Hypothese: een gedeelde GameHub-hulpprocedure stopt vóór de Wine-client. Eén korte proces- en bestandstrace rond Enter virtual desktop in GameHub 6.3.2 Global_110_8, zonder wijziging aan het profiel. Om 11:56:01 start het proces met exitstatus 1 expliciet linker64 met de ingebouwde JWM-windowmanager. Dezelfde korte trace ziet PulseAudio afzonderlijk starten, maar geen Wine-gameproces. JWM opent eigen native GameHub-bibliotheken en eindigt vóór het openen van een JWM-configuratie. Er is nog geen precieze verklaring van de exit.
 
 Beslissing: één proef via de bestaande GameHub-optie Disable window manager bij directe GTA-start, met dezelfde driver en runtime. Dat test de falende stap afzonderlijk. Geen Android-beveiligingsinstelling of systeemdriver wijzigen.
+
+### RedMagic 12 Pro — GTA-start zonder JWM (3 december 2026)
+
+Hypothese: de bij opstart aangetroffen JWM-exit houdt het starten van Wine tegen. Voor GTA alleen GameHubs optie Disable window manager ingeschakeld. Directe start met dezelfde Proton 11 ARM64X, rutabaga-26.10.30, DXVK en resolutie. Launchlog bevestigt disableWM=true.
+
+Deze start kwam verder: om 11:57 waren wineserver en Windows-diensten zichtbaar en GameHub riep zijn eigen launch-helper met GTA5.exe aan. Het helperproces eindigde met status 0 en GameHub ging na circa 18 s terug naar de titelpagina. Geen GTA-spelframe geleverd. Dit is bewijs dat Wine nu start, geen bewijs dat GTA speelt. Beslissing: de per-game JWM-wijziging voorlopig behouden, het Windows-bureaublad als volgende controle proberen en pas na zichtbaar spelbeeld de driverprestaties beoordelen.
