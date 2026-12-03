@@ -2767,3 +2767,7 @@ Beslissing: één proef via de bestaande GameHub-optie Disable window manager bi
 Hypothese: de bij opstart aangetroffen JWM-exit houdt het starten van Wine tegen. Voor GTA alleen GameHubs optie Disable window manager ingeschakeld. Directe start met dezelfde Proton 11 ARM64X, rutabaga-26.10.30, DXVK en resolutie. Launchlog bevestigt disableWM=true.
 
 Deze start kwam verder: om 11:57 waren wineserver en Windows-diensten zichtbaar en GameHub riep zijn eigen launch-helper met GTA5.exe aan. Het helperproces eindigde met status 0 en GameHub ging na circa 18 s terug naar de titelpagina. Geen GTA-spelframe geleverd. Dit is bewijs dat Wine nu start, geen bewijs dat GTA speelt. Beslissing: de per-game JWM-wijziging voorlopig behouden, het Windows-bureaublad als volgende controle proberen en pas na zichtbaar spelbeeld de driverprestaties beoordelen.
+
+### RedMagic 12 Pro — Wine-bureaublad zonder JWM (3 december 2026)
+
+Hypothese: zonder de falende JWM-stap kan het ingebouwde bureaublad via de bestaande Windows-shell zichtbaar worden. Met dezelfde per-game instelling Disable window manager en Proton 11 Enter virtual desktop gebruikt. Om 11:58 waren wineserver, services.exe, explorer.exe en winmonitor aanwezig. Wineboot eindigde met status 0. Na circa 65 s nog steeds Entering desktop en 0 client/direct presents. Beslissing: test één kleine Windows-app via GameHubs normale Run program-route om de zichtbare Wine-uitvoer onafhankelijk van GTA en de bureaublad-shell te toetsen.
