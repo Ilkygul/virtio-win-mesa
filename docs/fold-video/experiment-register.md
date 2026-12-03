@@ -2872,3 +2872,8 @@ Beslissing na twee mislukkingen: geen herhaling op 4096 MiB zonder nieuw bewijs.
 - Hypothese: standaard EDK2 AArch64 en een lineaire ramfb geven een zichtbare firmwareconsole. Gebruikte de bij QEMU 10.0.2 gepubliceerde EDK2 en ramfb-ROM, beide gecontroleerd tegen de Git-blobhash, met 512 MiB en vier vCPU's als gewone Android shell-gebruiker. Geen Windows-schijf aangesloten.
 - Resultaat en bewijs: QMP rapporteerde running en de schermdump liet het TianoCore-logo en Start boot option zien. De seriële console bevestigde EDK2 en het proefproces is begrensd gestopt. RedMagic en ADB bleven bereikbaar.
 - Volgende beslissing: nadat Android de gebruikersopslag vrijgeeft de QCOW2-overlay met 4096 MiB, virtio-blk, ramfb en standaard ARM64-firmware testen. Geen claim over Windows-opstart of 3D vóór controle in Windows.
+
+### 2026-12-03 — RedMagic SM8975, virtio-gpu/Venus-hostpad onder QEMU/TCG
+- Hypothese: de softwarematige CPU-backend kan tegelijk een virtio-gpu aanbieden met de Android-GPU als renderer. Schijfloze EFI-proef, standaard EDK2, 512 MiB, ramfb en `virtio-gpu-gl-pci` met blob, Venus en 256 MiB apertuur, egl-headless.
+- Resultaat en bewijs: QMP rapporteerde running en somde de virtio-displaycontroller op met een BAR van 256 MiB. Het QEMU-proces had `/dev/kgsl-3d0` open en laadde `libEGL_adreno.so`, Qualcomm GLES en virglrenderer. De begrensde proef stopte; Windows had geen schijf aangesloten en een gastdriver of 3D-rendering is nog niet gevalideerd.
+- Volgende beslissing: Windows eerst via ramfb en daarna zo mogelijk dezelfde overlay met het GPU-apparaat testen. Start de gast pas nadat de Android-gebruikersopslag toegankelijk is.
