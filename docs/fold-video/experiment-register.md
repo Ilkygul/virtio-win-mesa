@@ -2844,3 +2844,10 @@ Beslissing na twee mislukkingen: geen herhaling op 4096 MiB zonder nieuw bewijs.
 - Resultaat: de Windows Boot Manager verscheen. Windows meldt na meerdere mislukte starts status `0xc0000001`. De VM sloot af met een vCPU shutdown event en crosvm exit success. Er verscheen tijdens deze start geen nieuwe Gunyah-fout bij gastgeheugentoewijzing. De Windows-desktop werd niet bereikt.
 - Bewijs: crosvm `ram_top=0x100000000` en `disk size 47656665088`; `sbsa1` toont Windows Boot Manager met status `0xc0000001`. Kernel log toont alleen de twee eerdere mappingfouten.
 - Volgende beslissing: behoud de beschermde 2048 MiB als bootbare diagnostische instelling. Controleer eerst of Windows-opstartherstel en de EFI/BCD-status de fout verklaren. Probeer hogere instellingen alleen met een concrete nieuwe aanwijzing.
+
+### 2026-12-03 — RedMagic SM8975, beschermde 2 GiB opstartcontrole
+- Hypothese: de eerdere Windows-herstelmelding verhindert een gewone start. Via de seriële Windows Boot Manager kan de OS-selectie worden gecontroleerd.
+- Kandidaat en taak: exact hetzelfde beschermde 2048 MiB-profiel met de gekopieerde Windows-schijf. Firmware en UEFI-variabelen zijn bytegelijk aan de Fold. Start één keer opnieuw en wacht op het OS-keuzemenu.
+- Resultaat: de gewone bootpoging strandde vóór het menu op Gunyah `-ENOMEM`, nu onder GPA 4 GiB. De adresgrens verklaart het falen dus niet. De eerder getoonde herstelmelding is geen bewijs dat een normale Windows-boot werkt.
+- Bewijs: crosvm `ram_top=0x100000000`, `page fault at 0x92a80000, attempt: -12`, gevolgd door vCPU crash. Geen bruikbare opstartuitvoer uit Windows via `sbsa1`. Een herhaalde QCOW2-controle na de eerste tests gaf `check-errors: 0`; de Fold-schijf bleef ongewijzigd.
+- Volgende beslissing: parkeer de bestaande beschermde Windows-configuraties op deze host. Houd de gekopieerde schijf en modulearchieven intact. Vraag toestemming voor een aparte tijdelijke proef in de normale Gunyah-modus omdat die de isolatie van het gastgeheugen wijzigt.
