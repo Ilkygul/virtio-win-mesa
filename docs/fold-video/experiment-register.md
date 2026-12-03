@@ -2793,3 +2793,9 @@ GameHub-startlog toont disableWM=false en de verwachte DISPLAY-waarde. De JWM-tr
 Hypothese: de GameHub-eigen X11-socket kan ook de normale GTA-start herstellen naast Termux:X11. Via Play Now gestart met DISPLAY naar de GameHub-socket, JWM aan, Proton 11 ARM64X, rutabaga-26.10.30, DXVK v2.6.2-1-async en 1280×720. GTA5.exe draaide daadwerkelijk, de DXVK-overlay en Story Mode-beelden waren zichtbaar, eerst de binnenscène met Michael en vervolgens de buitenbeelden. De sessie ging van nul naar doorlopende clientframes. In korte intervallen van 5 s tijdens de binnenscène waren circa 48–57 directe presents per seconde zichtbaar; bij de overgang naar buiten liet de HUD kort 34 fps zien. Geen uitgebreide frametijd- of gameplaybenchmark.
 
 Het savebestand was bij de controle tijdens deze sessie byte-identiek met de Fold. Termux:X11 bleef actief op zijn eigen display. Beslissing: het herstelde DISPLAY-profiel behouden. De eerdere Qualcomm-proef stopte vóór ieder gameframe; nu kan één driververgelijking zinvol worden uitgevoerd met GameHub zelf in een werkende toestand.
+
+### RedMagic 12 Pro — GPU-driverlijst na de X11-reparatie (3 december 2026)
+
+Hypothese: na herstel van het X11-adres kan de native Qualcomm-driver in dezelfde GTA-scène worden vergeleken met rutabaga. De werkende rutabaga-start eindigde op verzoek via het GameHub-menu. Rond de buitenintro registreerde dezelfde start in korte blokken circa 24–50 directe presents per seconde, afhankelijk van beeld en overgang. Het GameHub-menu GPU driver bleef bij heropenen leeg; de app logde een mislukte aanvraag voor de componentlijst. Er kon geen Qualcomm-kandidaat worden gekozen en er is geen vergelijkende FPS-meting uitgevoerd.
+
+Beslissing: het bewezen profiel met de eigen GameHub-socket en rutabaga behouden. Opgeslagen spel bleef byte-identiek met de Fold en Termux:X11 bleef actief. Eventuele driververgelijking pas hervatten zodra GameHubs lijst de kandidaat toont.
