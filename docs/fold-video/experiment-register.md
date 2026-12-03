@@ -2831,3 +2831,9 @@ DroidVM meldde running. De hostlog meldt Adreno 850 via Qualcomm OpenGL ES 3.2, 
 De bron bleef uitgeschakeld en bestandsgrootte en mtime bleven gelijk. RedMagic-SHA-256 kwam overeen met de overgedragen bytes. qemu-img check vond geen fouten, corruptie of lekken. De schijf en aparte UEFI-vars staan in de definitieve VM-map. DroidVM toont dezelfde Windows-VM en 70 GiB virtuele schijf.
 
 Hypothese: beschermd Gunyah kan de echte gast met 4096 MiB, 4 vCPU, eenvoudige framebuffer en zonder Fold-kernelmodules booten. De daemon rapporteerde running, koppelde de QCOW2 aan en startte de 1280×720-framebuffer. Daarna faalde een Gunyah-geheugenfault op GPA 0x1128e0000 met -ENOMEM en stopte de VM met code 33, nog vóór een zichtbaar Windows-scherm. Beslissing: dezelfde gast en hetzelfde profiel opnieuw proberen met DroidVM's bestaande per-VM hugepages en chunked prepare-lend, omdat de eerste proef met beide uit vastliep op een Gunyah-geheugentoewijzing.
+
+### RedMagic 12 Pro — Windows pVM met chunked prepare-lend (3 december 2026)
+
+Hypothese: DroidVM kan de Gunyah-fout bij 4096 MiB zelf herstellen door het geheugen vóór de start met hugepages en chunked prepare-lend voor te bereiden. Alleen deze twee VM-opties gewijzigd. Van de voorbereide 3836 MiB was volgens crosvm 494 MiB door 2 MiB-folios gedekt en 3342 MiB door 1 MiB-folios. mlock en verificatie slaagden, maar Gunyah stopte de Windows-gast opnieuw vóór beeld. Kernellog: mappingstatus 10 en -ENOMEM op GPA 0x12782c000; de voorgaande mislukking zat op 0x1128e0000. Beide adressen liggen boven 4 GiB.
+
+Beslissing na twee mislukkingen: geen herhaling op 4096 MiB zonder nieuw bewijs. Eén kleinere grensproef met 2048 MiB en dezelfde bescherming houdt de gewone gast-RAM-regio onder 4 GiB en test het gemeenschappelijke adres-/geheugensignaal. Geen globale geheugeninstelling handmatig wijzigen en geen 6.12-module laden.
