@@ -2880,3 +2880,8 @@ Beslissing na twee mislukkingen: geen herhaling op 4096 MiB zonder nieuw bewijs.
 
 #### Aanvulling op de virtio-gpu/Venus-proef
 Aan het einde van dezelfde proef logde de renderer `failed to initialize in-process venus renderer` en `virgl could not be initialized: 22`. De PCI-controller, open KGSL-node en geladen Qualcomm-libraries tonen dat de host het apparaat aanbood en EGL laadde. De Venus-renderer slaagde niet. Volgende gerichte proef: laat basis-virgl draaien met Venus uit om de Vulkan-fout te scheiden van het OpenGL-pad.
+
+### 2026-12-03 — RedMagic SM8975, basis-virgl onder QEMU/TCG
+- Hypothese: de eerdere fout beperkt zich tot Venus. Herhaal de schijfloze EFI-proef met dezelfde Adreno/EGL-route en virtio-gpu, nu met Venus, blob en hostmem uit.
+- Resultaat en bewijs: het proces bleef gedurende de begrensde proef van 25 seconden actief en sloot af op de eigen timeout. De eerdere foutmelding over het initialiseren van de Venus-renderer trad niet op. Er zijn geen 3D-opdrachten uit een Windows-gast getest.
+- Volgende beslissing: de beschermde Android-opslag is nog vergrendeld. Gebruik indien mogelijk de al geverifieerde Mac-kopie als alleen-lezen backing via een tijdelijke afgeschermde USB-local socket, met aparte gastwrites op de RedMagic. Zo kan een Windows-bootproef doorgaan zonder de Android-gebruikersopslag te openen.
