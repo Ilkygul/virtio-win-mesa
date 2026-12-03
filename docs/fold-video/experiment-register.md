@@ -2867,3 +2867,8 @@ Beslissing na twee mislukkingen: geen herhaling op 4096 MiB zonder nieuw bewijs.
 - Hypothese: de meegeleverde QEMU 10.0.2 kan na de herstart als gewone Android shell-gebruiker TCG starten, zonder KernelSU of Gunyah. Gebruikte DroidVM-UEFI, vier vCPU's, 512 MiB en virtio-gpu zonder 3D.
 - Resultaat en bewijs: QMP antwoordde `running`; de firmware schreef vroege seriële uitvoer. De schermdump gaf een inactieve console. De begrensde proef stopte na 25 seconden; Android en ADB bleven bereikbaar. De Windows-opslag was nog vergrendeld door Android en is niet geopend.
 - Volgende beslissing: voor de Windows-proef de standaard AArch64 EDK2 uit QEMU 10.0.2 gebruiken met een lineaire ramfb, zoals QEMU documenteert voor Windows ARM64. Test eerst deze firmware zonder schijf als bevestiging van zichtbare UEFI.
+
+### 2026-12-03 — RedMagic SM8975, zichtbaar UEFI via QEMU/TCG
+- Hypothese: standaard EDK2 AArch64 en een lineaire ramfb geven een zichtbare firmwareconsole. Gebruikte de bij QEMU 10.0.2 gepubliceerde EDK2 en ramfb-ROM, beide gecontroleerd tegen de Git-blobhash, met 512 MiB en vier vCPU's als gewone Android shell-gebruiker. Geen Windows-schijf aangesloten.
+- Resultaat en bewijs: QMP rapporteerde running en de schermdump liet het TianoCore-logo en Start boot option zien. De seriële console bevestigde EDK2 en het proefproces is begrensd gestopt. RedMagic en ADB bleven bereikbaar.
+- Volgende beslissing: nadat Android de gebruikersopslag vrijgeeft de QCOW2-overlay met 4096 MiB, virtio-blk, ramfb en standaard ARM64-firmware testen. Geen claim over Windows-opstart of 3D vóór controle in Windows.
