@@ -2771,3 +2771,7 @@ Deze start kwam verder: om 11:57 waren wineserver en Windows-diensten zichtbaar 
 ### RedMagic 12 Pro — Wine-bureaublad zonder JWM (3 december 2026)
 
 Hypothese: zonder de falende JWM-stap kan het ingebouwde bureaublad via de bestaande Windows-shell zichtbaar worden. Met dezelfde per-game instelling Disable window manager en Proton 11 Enter virtual desktop gebruikt. Om 11:58 waren wineserver, services.exe, explorer.exe en winmonitor aanwezig. Wineboot eindigde met status 0. Na circa 65 s nog steeds Entering desktop en 0 client/direct presents. Beslissing: test één kleine Windows-app via GameHubs normale Run program-route om de zichtbare Wine-uitvoer onafhankelijk van GTA en de bureaublad-shell te toetsen.
+
+### RedMagic 12 Pro — zichtbare Wine-uitvoer met Kladblok (3 december 2026)
+
+Hypothese: een eenvoudig Windows-programma levert beeld zodra de falende JWM-stap is uitgeschakeld, ook als GTA zelf nog faalt. Via GameHubs Run program de met Proton 11 meegeleverde ARM64-versie van Notepad gebruikt. Zelfde profiel, Disable window manager aan. De configuratiedownload duurde circa 32 s. Om 12:00:50 initialiseert de Vulkan-renderer, daarna rapporteert GameHub onder meer een proces met status 5 en valt terug naar de titelpagina. Geen zichtbaar Kladblok-venster vastgesteld. De start van Wine-diensten alleen is dus nog geen werkende zichtbare PC Engine. Beslissing: één gerichte diagnose van verbinding en foutuitvoer rond JWM, het eerste geïdentificeerde falende proces.
