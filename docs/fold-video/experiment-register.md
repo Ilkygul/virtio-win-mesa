@@ -2862,3 +2862,8 @@ Beslissing na twee mislukkingen: geen herhaling op 4096 MiB zonder nieuw bewijs.
 - De RedMagic kwam terug als nieuw USB-transport. Android meldde uptime onder een minuut, `LOCKED_BOOT_COMPLETED`, `sys.boot.reason=reboot`. Dit bevestigt een herstart kort na `vm_start`. De generieke bootreden verklaart de trigger niet.
 - ADB-shell reageerde vóór de eerste Android-ontgrendeling. De eerdere `su` was na de herstart afwezig en pstore was via de gewone ADB-shell niet leesbaar.
 - Beslissing: geen herhaling van normale Gunyah. De eerste ontgrendeling afwachten en daarna de aparte Windows-overlay in gebruikersruimte via QEMU/TCG testen. Dit blijft een proef van de gemigreerde gast en geen bewijs van hardwarevirtualisatie of 3D-versnelling.
+
+### 2026-12-03 — RedMagic SM8975, uitvoering van QEMU/TCG zonder gastschijf
+- Hypothese: de meegeleverde QEMU 10.0.2 kan na de herstart als gewone Android shell-gebruiker TCG starten, zonder KernelSU of Gunyah. Gebruikte DroidVM-UEFI, vier vCPU's, 512 MiB en virtio-gpu zonder 3D.
+- Resultaat en bewijs: QMP antwoordde `running`; de firmware schreef vroege seriële uitvoer. De schermdump gaf een inactieve console. De begrensde proef stopte na 25 seconden; Android en ADB bleven bereikbaar. De Windows-opslag was nog vergrendeld door Android en is niet geopend.
+- Volgende beslissing: voor de Windows-proef de standaard AArch64 EDK2 uit QEMU 10.0.2 gebruiken met een lineaire ramfb, zoals QEMU documenteert voor Windows ARM64. Test eerst deze firmware zonder schijf als bevestiging van zichtbare UEFI.
