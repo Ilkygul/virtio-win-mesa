@@ -2857,3 +2857,8 @@ Beslissing na twee mislukkingen: geen herhaling op 4096 MiB zonder nieuw bewijs.
 - Kandidaat en taak: dezelfde DroidVM-build, 4096 MiB, vier vCPU's, simplefb en een QCOW2-write-overlay met afzonderlijke UEFI-vars. Hugepages en de LEND-voorbereiding staan voor deze proef uit. De bestaande Windows-kopie en de Fold zijn geen schrijfdoel.
 - Resultaat en bewijs: aanmaken van VM en `vm_start` zijn door de daemon bevestigd. Kort daarna verdween de RedMagic uit ADB én uit de macOS USB-inventaris. Daardoor waren Windows-beeld, de VM-status en de oorzaak niet uit te lezen. De Fold bleef via dezelfde ADB-server bereikbaar en de oorspronkelijke schijf heeft dezelfde grootte en wijzigingstijd.
 - Volgende beslissing: de gebruiker gevraagd de fysieke status en USB te controleren. Eerst Android-uptime, bootreden en eventuele persistente crashlogs vastleggen. Bij een bevestigde hostcrash deze Gunyah-route niet herhalen. Controleer dan eerst een tijdelijke QEMU/TCG-boot om Windows en gastdrivers te onderscheiden van de Gunyah-hostfout.
+
+### 2026-12-03 — RedMagic SM8975, controle na normale Gunyah-start
+- De RedMagic kwam terug als nieuw USB-transport. Android meldde uptime onder een minuut, `LOCKED_BOOT_COMPLETED`, `sys.boot.reason=reboot`. Dit bevestigt een herstart kort na `vm_start`. De generieke bootreden verklaart de trigger niet.
+- ADB-shell reageerde vóór de eerste Android-ontgrendeling. De eerdere `su` was na de herstart afwezig en pstore was via de gewone ADB-shell niet leesbaar.
+- Beslissing: geen herhaling van normale Gunyah. De eerste ontgrendeling afwachten en daarna de aparte Windows-overlay in gebruikersruimte via QEMU/TCG testen. Dit blijft een proef van de gemigreerde gast en geen bewijs van hardwarevirtualisatie of 3D-versnelling.
