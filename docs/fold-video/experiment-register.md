@@ -2877,3 +2877,6 @@ Beslissing na twee mislukkingen: geen herhaling op 4096 MiB zonder nieuw bewijs.
 - Hypothese: de softwarematige CPU-backend kan tegelijk een virtio-gpu aanbieden met de Android-GPU als renderer. Schijfloze EFI-proef, standaard EDK2, 512 MiB, ramfb en `virtio-gpu-gl-pci` met blob, Venus en 256 MiB apertuur, egl-headless.
 - Resultaat en bewijs: QMP rapporteerde running en somde de virtio-displaycontroller op met een BAR van 256 MiB. Het QEMU-proces had `/dev/kgsl-3d0` open en laadde `libEGL_adreno.so`, Qualcomm GLES en virglrenderer. De begrensde proef stopte; Windows had geen schijf aangesloten en een gastdriver of 3D-rendering is nog niet gevalideerd.
 - Volgende beslissing: Windows eerst via ramfb en daarna zo mogelijk dezelfde overlay met het GPU-apparaat testen. Start de gast pas nadat de Android-gebruikersopslag toegankelijk is.
+
+#### Aanvulling op de virtio-gpu/Venus-proef
+Aan het einde van dezelfde proef logde de renderer `failed to initialize in-process venus renderer` en `virgl could not be initialized: 22`. De PCI-controller, open KGSL-node en geladen Qualcomm-libraries tonen dat de host het apparaat aanbood en EGL laadde. De Venus-renderer slaagde niet. Volgende gerichte proef: laat basis-virgl draaien met Venus uit om de Vulkan-fout te scheiden van het OpenGL-pad.
