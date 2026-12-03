@@ -2807,3 +2807,9 @@ Hypothese: de RedMagic kan dezelfde zelfstandige Windows 11 ARM64-gast via zijn 
 Op de RedMagic NX819J is /dev/gunyah aanwezig; de app bevestigt root maar meldt Unsupported SoC: SM8975. De Android 17-kernel is 6.18; bron-APK en Fold-modules leveren voor deze route maximaal android16-6.12. /dev/gunyah_share ontbreekt op de RedMagic, /dev/udmabuf bestaat. ADB was al bruikbaar bij deviceLocked=1 en de bestaande autorisatietime-out is 0. Geen wijziging aan ADB of schermvergrendeling.
 
 Beslissing: de VM-schijf als afzonderlijke geverifieerde kopie overdragen. De ingebouwde SoC-waarschuwing alleen passeren om eerst een kleine geïsoleerde Gunyah-boot zonder Windows-schijf of Fold-modules te testen. Geen 6.12-module laden op 6.18.
+
+### RedMagic 12 Pro — geïsoleerde Gunyah-boot (3 december 2026)
+
+Hypothese: ondanks de ontbrekende SM8975-vermelding kan de bestaande Gunyah-interface ten minste een kleine beschermde gast starten. DroidVM-prebuilts uit dezelfde installatie, 512 MiB, 1 vCPU, protected without firmware, zonder schijf, netwerk of extra kernelmodules. De eerste CLI-oproep met --bios plaatste de payload op een ongeschikte offset; de herstelde oproep gebruikt de EDK2-payload positioneel zoals de bestaande Fold-VM.
+
+Op de RedMagic logde crosvm een Gunyah-geheugenlayout. De virtuele xHCI-controller werd na circa 0,29 s door de gast gereset. De begrensde proef is na 20 s gestopt. Daarmee is vroege EDK2-uitvoering via Gunyah aangetoond, zonder dat Windows of GPU-versnelling getest zijn. Beslissing: een eerste Windows-boot voorbereiden met de gekopieerde schijf, beperkt RAM en een basisbeeldscherm. App-installatie gebruikt de lokale modus; optionele API-toestemming is geweigerd.
