@@ -2819,3 +2819,9 @@ Op de RedMagic logde crosvm een Gunyah-geheugenlayout. De virtuele xHCI-controll
 Hypothese: de geïnstalleerde DroidVM-app kan zelf een beschermde Gunyah-gast draaien en stoppen. De app is lokaal ingericht met root en bestandsmachtiging. Via zijn geauthenticeerde lokale daemon is een schijfloze EFI-proef gestart met 512 MiB, 1 vCPU en simplefb. De daemon bevestigde running en daarna stopped; het tijdelijke proefprofiel is verwijderd. Er is een NAT-netwerk met DHCP in DroidVM aangemaakt. Geen gastnetwerkmeting uitgevoerd.
 
 De UEFI-firmware en het lege vars-sjabloon van Fold en RedMagic hebben dezelfde SHA-256. De Fold-modules fold-vm en gh-hugepage-reserve, de gebruikte crosvm/runtime en de NPT-hostdrivers zijn als drie geverifieerde archieven op de RedMagic gezet onder DroidVM/Migratie-Fold. Ze staan buiten de KernelSU-modulemap. Beslissing: eerste echte Windows-start met de oorspronkelijke virtio-schijf en VM-identiteit, 4096 MiB, 4 vCPU, eenvoudige framebuffer en het RedMagic-NAT-netwerk. Hostspecifieke GPU- en geheugenmodules blijven buiten deze eerste proef.
+
+### RedMagic 12 Pro — schijfloze proef met virtio-gpu (3 december 2026)
+
+Hypothese: de RedMagic kan de virtio-gpu- en statische geheugenpaden initialiseren zonder de 6.12-hostmodules. Eén schijfloze EFI-proef, 1 GiB, pVM via Gunyah, ingebouwde virglrenderer, virtio-gpu met virgl2/Venus, hostpool 128 MiB en gastpool 64 MiB. Eenvoudige framebuffer bleef op CPU-kopie als onafhankelijke weergave.
+
+DroidVM meldde running. De hostlog meldt Adreno 850 via Qualcomm OpenGL ES 3.2, statische Venus- en gastpools en een gestarte simplefb-bridge. Deze proef schreef geen Windows-schijf; GPU-readback van de niet-gebruikte virtio-scanout was zwart en 3D-rendering van Windows is hiermee niet aangetoond. Proef gestopt en tijdelijk profiel verwijderd. Beslissing: Windows eerst met alleen simplefb starten. Als dat werkt, het aangetoonde GPU-opstartpad beoordelen met de echte gastdriver.
