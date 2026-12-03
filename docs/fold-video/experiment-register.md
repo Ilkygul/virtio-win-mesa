@@ -2737,3 +2737,9 @@ Het GameHub-startlog bevestigt Proton 10 en de bedoelde grafische configuratie. 
 Hypothese: een schoon virtueel bureaublad scheidt een algemene PC Engine-opstartfout van een GTA-specifieke fout. Op GameHub 6.3.2 met de herstelde proton11.0-arm64x en rutabaga-26.10.30 het ingebouwde Enter virtual desktop gebruikt. Tijdelijk Wine-debugparameter +seh voor lokale diagnose.
 
 Het scherm bleef op Entering desktop. Android-log van 11:32:27 toont opnieuw een geïnitialiseerde Vulkan-renderer en een opstartproces met exitstatus 1. Na 65 s waren clientPresents en directPresents nog 0. De lokale Wine-debugparameter leverde geen concrete uitzondering op; hij is weer gewist. De fout treedt dus ook op zonder GTA te starten. Beslissing: eerst de x64-compatibiliteitslaag afzonderlijk proberen als alternatief voor de twee geteste ARM64X-runtimes. Geen GPU-prestatiemeting zonder spelbeeld.
+
+### RedMagic 12 Pro — Wine-bureaublad via de x64-laag (3 december 2026)
+
+Hypothese: de voorafgaande fout zit in het ARM64X-opstartpad en kan via de x64-runtime worden omzeild. In GameHub 6.3.2 alleen de compatibiliteitslaag op proton10.0-x64-1 gezet en Enter virtual desktop gebruikt. Rutabaga-26.10.30, DXVK v2.6.2-1-async en de eerdere resolutie aangehouden. Startlog bevestigt isArm64X=false.
+
+De Vulkan-renderer startte, een opstartproces gaf om 11:35:22 status 1 en na 65 s waren clientPresents en directPresents nog 0. De UI bleef op Entering desktop. Android rapporteerde 60 Hz tijdens het laadscherm, zonder contentframes om gamecadans te beoordelen. Proton 11 is teruggezet. Beslissing: geen winst van de alternatieve x64-laag. De starts tot nu toe herstartten het PC Engine-proces, terwijl het GameHub-hoofdproces bleef draaien. Een volledige appherstart is de resterende herstelcontrole zonder appdata of container te wissen.
