@@ -2825,3 +2825,9 @@ De UEFI-firmware en het lege vars-sjabloon van Fold en RedMagic hebben dezelfde 
 Hypothese: de RedMagic kan de virtio-gpu- en statische geheugenpaden initialiseren zonder de 6.12-hostmodules. Eén schijfloze EFI-proef, 1 GiB, pVM via Gunyah, ingebouwde virglrenderer, virtio-gpu met virgl2/Venus, hostpool 128 MiB en gastpool 64 MiB. Eenvoudige framebuffer bleef op CPU-kopie als onafhankelijke weergave.
 
 DroidVM meldde running. De hostlog meldt Adreno 850 via Qualcomm OpenGL ES 3.2, statische Venus- en gastpools en een gestarte simplefb-bridge. Deze proef schreef geen Windows-schijf; GPU-readback van de niet-gebruikte virtio-scanout was zwart en 3D-rendering van Windows is hiermee niet aangetoond. Proef gestopt en tijdelijk profiel verwijderd. Beslissing: Windows eerst met alleen simplefb starten. Als dat werkt, het aangetoonde GPU-opstartpad beoordelen met de echte gastdriver.
+
+### RedMagic 12 Pro — eerste Windows-start met de gekopieerde QCOW2 (3 december 2026)
+
+De bron bleef uitgeschakeld en bestandsgrootte en mtime bleven gelijk. RedMagic-SHA-256 kwam overeen met de overgedragen bytes. qemu-img check vond geen fouten, corruptie of lekken. De schijf en aparte UEFI-vars staan in de definitieve VM-map. DroidVM toont dezelfde Windows-VM en 70 GiB virtuele schijf.
+
+Hypothese: beschermd Gunyah kan de echte gast met 4096 MiB, 4 vCPU, eenvoudige framebuffer en zonder Fold-kernelmodules booten. De daemon rapporteerde running, koppelde de QCOW2 aan en startte de 1280×720-framebuffer. Daarna faalde een Gunyah-geheugenfault op GPA 0x1128e0000 met -ENOMEM en stopte de VM met code 33, nog vóór een zichtbaar Windows-scherm. Beslissing: dezelfde gast en hetzelfde profiel opnieuw proberen met DroidVM's bestaande per-VM hugepages en chunked prepare-lend, omdat de eerste proef met beide uit vastliep op een Gunyah-geheugentoewijzing.
