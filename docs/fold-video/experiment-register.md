@@ -2926,3 +2926,7 @@ De 8 GiB-gast begon daarna verkeer te versturen vanaf `10.77.0.100`, het bij de 
 
 #### Aanvulling op de gewone Windows-aanmelding
 Na verder wachten verscheen de Windows-melding `The service did not respond to the start or control request in a timely fashion`. Dit verklaart een concreet deel van de aanmeldblokkade. Een herhaalde SSH-koppeling gaf geen Windows-ssh-sessie, terwijl QEMU wel DNS-verkeer vanaf de gast zag. Tijdelijke SSH-forward verwijderd. Volgende diagnostische stap is het Windows-systeemlog alleen-lezen uitlezen uit een punt-in-tijd-kopie om de betrokken service vast te stellen, vóór enige wijziging aan Windows.
+
+#### Alleen-lezen Windows-diagnose
+Het punt-in-tijd-snapshot was als NTFS leesbaar. De Windows `SYSTEM`-hive toont dat de overgenomen stuurprogrammapakketten aanwezig zijn. Ingeschreven QEMU-apparaten op dit toestel bevatten onder meer `viostor`, `netkvm`, `VioGpu3D` en `viosnd`. De nieuw ontdekte netwerk- en audio-PCI-instanties van het 8 GiB-profiel stonden bij de snapshot deels nog op installatie, dus de aanwezige drivers bewijzen geen volledige werking.
+De herstelde System-, Application-, Winlogon- en User Profile Service-logs identificeerden de dienst in de gewone aanmeldmelding niet. Daarom is geen systeemservice uitgeschakeld en geen algemene Windows-time-out gewijzigd. De Windows-werkkopie blijft geïsoleerd en bereikbaar. Windows normaal geeft een servicetime-out, en de herstart in normale Gunyah plus KernelSU-compatibiliteit houdt de hardwareversnelde route geblokkeerd.
