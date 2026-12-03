@@ -2837,3 +2837,10 @@ Hypothese: beschermd Gunyah kan de echte gast met 4096 MiB, 4 vCPU, eenvoudige f
 Hypothese: DroidVM kan de Gunyah-fout bij 4096 MiB zelf herstellen door het geheugen vóór de start met hugepages en chunked prepare-lend voor te bereiden. Alleen deze twee VM-opties gewijzigd. Van de voorbereide 3836 MiB was volgens crosvm 494 MiB door 2 MiB-folios gedekt en 3342 MiB door 1 MiB-folios. mlock en verificatie slaagden, maar Gunyah stopte de Windows-gast opnieuw vóór beeld. Kernellog: mappingstatus 10 en -ENOMEM op GPA 0x12782c000; de voorgaande mislukking zat op 0x1128e0000. Beide adressen liggen boven 4 GiB.
 
 Beslissing na twee mislukkingen: geen herhaling op 4096 MiB zonder nieuw bewijs. Eén kleinere grensproef met 2048 MiB en dezelfde bescherming houdt de gewone gast-RAM-regio onder 4 GiB en test het gemeenschappelijke adres-/geheugensignaal. Geen globale geheugeninstelling handmatig wijzigen en geen 6.12-module laden.
+
+### 2026-12-03 — RedMagic SM8975, Windows-boot binnen de eerste 4 GiB gastadresruimte
+- Hypothese: de eerdere Gunyah-fouten zaten beide boven GPA 4 GiB. Met 2 GiB RAM vanaf GPA 2 GiB blijft het gastgeheugen onder deze grens.
+- Kandidaat en taak: dezelfde DroidVM-binaries, beschermde Gunyah-VM, vier vCPU's, chunked hugepages en simplefb op 1280×720. Start dezelfde Windows ARM64-schijf met 2048 MiB en lees het resultaat uit via de seriële console.
+- Resultaat: de Windows Boot Manager verscheen. Windows meldt na meerdere mislukte starts status `0xc0000001`. De VM sloot af met een vCPU shutdown event en crosvm exit success. Er verscheen tijdens deze start geen nieuwe Gunyah-fout bij gastgeheugentoewijzing. De Windows-desktop werd niet bereikt.
+- Bewijs: crosvm `ram_top=0x100000000` en `disk size 47656665088`; `sbsa1` toont Windows Boot Manager met status `0xc0000001`. Kernel log toont alleen de twee eerdere mappingfouten.
+- Volgende beslissing: behoud de beschermde 2048 MiB als bootbare diagnostische instelling. Controleer eerst of Windows-opstartherstel en de EFI/BCD-status de fout verklaren. Probeer hogere instellingen alleen met een concrete nieuwe aanwijzing.
