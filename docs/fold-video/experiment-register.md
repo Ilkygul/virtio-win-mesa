@@ -2799,3 +2799,11 @@ Het savebestand was bij de controle tijdens deze sessie byte-identiek met de Fol
 Hypothese: na herstel van het X11-adres kan de native Qualcomm-driver in dezelfde GTA-scène worden vergeleken met rutabaga. De werkende rutabaga-start eindigde op verzoek via het GameHub-menu. Rond de buitenintro registreerde dezelfde start in korte blokken circa 24–50 directe presents per seconde, afhankelijk van beeld en overgang. Het GameHub-menu GPU driver bleef bij heropenen leeg; de app logde een mislukte aanvraag voor de componentlijst. Er kon geen Qualcomm-kandidaat worden gekozen en er is geen vergelijkende FPS-meting uitgevoerd.
 
 Beslissing: het bewezen profiel met de eigen GameHub-socket en rutabaga behouden. Opgeslagen spel bleef byte-identiek met de Fold en Termux:X11 bleef actief. Eventuele driververgelijking pas hervatten zodra GameHubs lijst de kandidaat toont.
+
+### RedMagic 12 Pro — DroidVM-migratie, basiscontrole (3 december 2026)
+
+Hypothese: de RedMagic kan dezelfde zelfstandige Windows 11 ARM64-gast via zijn aanwezige Gunyah-host overnemen. De Fold-schijf werd in uitgeschakelde toestand gevonden. QEMU info bevestigde zelfstandige QCOW2, 70 GiB virtueel, 47.656.665.088 bestandbytes, geen backing file, dirty=false en corrupt=false. De bronapp 0.0.6.r263.g4d5e7dce (2930) is identiek geïnstalleerd en in KernelSU kreeg alleen DroidVM onder deze migratie roottoegang.
+
+Op de RedMagic NX819J is /dev/gunyah aanwezig; de app bevestigt root maar meldt Unsupported SoC: SM8975. De Android 17-kernel is 6.18; bron-APK en Fold-modules leveren voor deze route maximaal android16-6.12. /dev/gunyah_share ontbreekt op de RedMagic, /dev/udmabuf bestaat. ADB was al bruikbaar bij deviceLocked=1 en de bestaande autorisatietime-out is 0. Geen wijziging aan ADB of schermvergrendeling.
+
+Beslissing: de VM-schijf als afzonderlijke geverifieerde kopie overdragen. De ingebouwde SoC-waarschuwing alleen passeren om eerst een kleine geïsoleerde Gunyah-boot zonder Windows-schijf of Fold-modules te testen. Geen 6.12-module laden op 6.18.
