@@ -3062,3 +3062,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** Windows bereikte het virtio-GPU-bureaublad. `Red Hat VirtIO Ethernet Adapter #3` meldde `Up`, DHCP leverde `192.168.66.128` en Windows kreeg twee van twee antwoorden van de lokale gateway met maximaal 1 ms. Windows selecteerde `Speakers (5- XCB VirtIO Audio Device)` als uitvoer. Er is geen microfoon toegevoegd. Hoorbare weergave is niet beoordeeld.
 - **Bewijs:** lokale screenshots van PowerShell en het geluidsuitvoermenu, Linux-bridgebuur van de test-VM en console-uitvoer voor `c2848d2e-f3ac-46fa-8d30-225f5759f398`. USB-ADB en wifi-ADB bleven bereikbaar tijdens de normale schermvergrendeling.
 - **Beslissing:** laat netwerk en luidspreker in het bewezen 6 GiB GPU-profiel staan. Test de laatste hostmodule afzonderlijk van de VM, zonder automatisch laden.
+
+### 2026-12-04 — RedMagic NX819J: GH Unmovable met root-only toegang werkt
+
+- **Hypothese:** de voor kernel 6.18 gebouwde GH Unmovable kan zijn twee geadresseerde geheugenpaden bedienen met het apparaatbestand beperkt tot root (`0600`).
+- **Kandidaat:** `gh-unmovable-gki-6.18.ko`, SHA-256 `670249c5e31313d72ba5ed324bd9fc868918271e5fe7b042e97400a65ba7403b`. Alle 21 symboolversies matchen de draaiende kernelfamilie.
+- **Scenario:** losse KernelSU-laadproef terwijl Windows en crosvm gestopt waren. Eén 4 KiB-pagina tweemaal gedeeld gemapt. Separaat een verse 4 KiB-memfd via de module ingesteld, gemapt, beschreven en opnieuw uitgelezen.
+- **Resultaat:** `/dev/gh_unmovable` verscheen als `crw------- root:root`. Beide geheugenpaden werkten. De module is verwijderd, de node verdween en het Android-boot-ID bleef gelijk. Bij de eerste aanroep ontbrak de Python-wrapper voor memfd; met Bionic `memfd_create` kon exact dezelfde moduleproef worden afgerond.
+- **Beslissing:** vervang de eerdere 0666-bouw in de kandidatenmap. Alle vier hostmodules hebben nu een zelfstandige laadproef. Houd ze buiten automatisch laden voor de werkende profielen, die al zonder deze extra modules startten.
