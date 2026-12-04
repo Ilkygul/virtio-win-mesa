@@ -2952,3 +2952,6 @@ De herstelde System-, Application-, Winlogon- en User Profile Service-logs ident
 
 #### RedMagic 6.18 — afzonderlijke udmabuf-laadproef
 De ingebouwde udmabuf werkt met een limiet van 64 MiB. Met de nieuwe module in uitsluitend `paramonly` ging die tijdelijk naar 128 MiB. De lijstlimiet bleef gelijk. Na `rmmod` stonden beide ingebouwde instellingen weer op hun oorspronkelijke waarde. Hiermee is laden en herstellen aangetoond. GPU-geheugentoevoer in een gast en de afwijkende override-modus blijven onbeproefd.
+
+#### RedMagic 6.18 — afzonderlijke Hugepage Reserve-proef bij een lege pool
+De module werd eenmalig aangeboden met `pool_want=0`, `pool_want_with_cma=0` en automatische vulling uit. Tijdens `insmod` viel wifi-ADB weg. Rechtstreeks USB-ADB was daarna bereikbaar met minder dan een minuut uptime. Android gaf `kernel_panic,oops_-_cfi:_fatal_exception`. Er draaide geen virtuele machine en er was geen bootmodule geconfigureerd. Deze kandidaat niet opnieuw laden. Lees eerst het bewaarde crashlog en bepaal de precieze aanroep die CFI afwees.
