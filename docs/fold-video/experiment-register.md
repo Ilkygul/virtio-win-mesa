@@ -3398,3 +3398,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de release staat in het log, de muishelper is weg, en het displayprofiel blijft 2048×1204 volgen. Windows bleef op dezelfde crosvm-PID draaien. De eerder gevalideerde crosvm-build voor resolutie en kleur blijft 20749920.
 - **Bewijs:** ADB-leescontrole van de twee ingevoerde USB-nodes, moduleversie, Native Display-voorkeur, crosvm-hash en actieve Windows-PID.
 - **Beslissing:** behoud de eerdere displayoplossing en de standaardroute voor het touchpad.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: Android-apps krijgen desktopschaal in Game Space
+
+- **Hypothese:** Game Space gebruikt 520 dpi voor de virtuele externe weergave en laat Android-apps bij 2040×1200 daardoor werken als op een telefoonscherm.
+- **Kandidaat en scenario:** behoud de HDMI- en DroidVM-resoluties. Zet alleen de dichtheid van de virtuele NexDock-weergave op 260 dpi en vergelijk hetzelfde DroidDeck-scherm.
+- **Resultaat:** de aandrukknoppen, tekst en zijbalk beslaan duidelijk minder ruimte en het raster toont meer kaarten. Android geeft op de NexDock circa 1255×738 dp op 260 dpi. De interne ingestelde 442 dpi en fysieke HDMI-density 208 blijven gelijk. De 260-override is live actief. WindowManager schrijft voor deze virtuele weergave geen nieuwe registratie in display_settings.xml, ook na de beschikbare -r-optie.
+- **Bewijs:** lokale vóór- en na-opnamen van DroidDeck, ADB window/display-config en alleen-lezen controle van display_settings.xml.
+- **Beslissing:** behoud 260 dpi voor dit model NexDock. Laat de bestaande RedMagic-displayhelper de standaarddichtheid toepassen bij een nieuwe virtuele Game Space-weergave, met ruimte voor handmatige overrides.
