@@ -2982,3 +2982,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** 1984/1984 MiB op 2 MiB-pagina's, lock en backing-verificatie geslaagd, Gunyah-VM ingericht. crosvm stopte met status 0, Android bleef op hetzelfde boot-ID, geen fout bij geheugenterugname in de kerneluitvoer. De firmware-uitvoer op de gebruikte SBSA-seriële poort bleef leeg. Bereiken van de UEFI Boot Manager is dus niet vastgesteld. De kernel meldde een ontbrekende herstel-VM voor de test-VM-ID na de stop.
 - **Bewijs:** `/data/local/tmp/codex-gunyah-single.dVJmAW/{crosvm,uefi,kernel-before,kernel-after}.log`.
 - **Beslissing:** test vervolgens één afgeleide Windows-schijf met dezelfde geheugenstrategie en de legacy-seriële poort plus beeld. De VM op de Fold en de basisschijf op de RedMagic blijven behouden.
+
+### 2026-12-04 — RedMagic NX819J: Windows Boot Manager bereikt met stabiele Gunyah-host
+
+- **Hypothese:** 2 GiB met één LEND-parcel kan de Windows-opstartschijf lezen zonder de eerdere fout op de Gunyah-vCPU of bij geheugenterugname.
+- **Scenario:** normale Gunyah, 2048 MiB en één vCPU, single LEND, afzonderlijke Windows-QCOW2-overlay en kopie van UEFI-variabelen, zonder netwerk, geluid en virtio-GPU. Beeld via lokale tijdelijke VNC en tekst via twee seriële poorten.
+- **Resultaat:** UEFI startte de Windows-loader van de virtio-schijf. Windows Boot Manager stopte op `0xc0000001`. De eenvoudige framebuffer bleef zwart. crosvm kon na ongeveer 50 s met exitcode 0 stoppen; Android-boot-ID en grootte en mtime van de basis-QCOW2 bleven gelijk. Geen nieuwe vCPU-ENOMEM of reclaim-code 111 gezien.
+- **Bewijs:** `/data/local/tmp/codex-gunyah-windows.gAerNn/{serial1,sbsa,crosvm,kernel-after}.log`, waarin Boot0002 en de exacte Windows-melding staan.
+- **Beslissing:** probeer 4096 MiB en twee vCPU's met single LEND en een verse overlay volgens de [minimumvereisten van Windows 11](https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements). Bij dezelfde Windows-melding eerst de bootketen vergelijken met de werkende software-VM.
