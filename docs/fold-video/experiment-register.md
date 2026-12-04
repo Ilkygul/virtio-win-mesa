@@ -3310,3 +3310,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de scanoutadvertentie veranderde van 2040×1200 naar 2048×1204. Het gestreepte beeld verdween en de Windows-taakbalk en pictogrammen verschenen normaal, zonder gastrestart.
 - **Bewijs:** fysieke HDMI-opnamen en crosvm-log rond 21:44–21:46 CET. De displaymodule had 2048×1204 al op de nieuwe VM-socket toegepast. Bij het openen van Native Display vroeg de app vervolgens 2040×784 en daarna 2040×1200 aan. De bestaande displaymodule controleerde een eerder toegepaste monitormodus niet opnieuw.
 - **Beslissing:** corrigeer de bestaande displaymodule wanneer de dockconfiguratie gelijk blijft en de gastmodus daarna afwijkt. Test opnieuw openen via Game Space en behoud de bestaande ongedockte route.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: displaymodule v1.2 herstelt modus na opnieuw openen en fullscreen
+
+- **Hypothese:** ook bij ongewijzigde monitortopologie kan de bestaande module een latere afwijking van de gastmodus onderscheiden en corrigeren.
+- **Kandidaat en scenario:** update alleen de bestaande KernelSU-displaymodule naar v1.2. Controleer de geadverteerde scanout zolang een stabiel gedetecteerde externe monitor actief is. Behoud de twee topologiesamples, socketcontrole, drie pogingen per afwijking en bestaande reset bij loskoppelen. Open via de bestaande Game Space-route opnieuw Native Display – Virtio-GPU en schakel naar volledig scherm op de NexDock.
+- **Resultaat:** de module herstelde 2040×784 naar 2048×1204 binnen 1,62 s na heropenen. Na fullscreen herstelde de module 2040×1200 naar 2048×1204 binnen 2,26 s. De fysieke HDMI-capture toont opnieuw een leesbaar en schermvullend Windows-bureaublad. Dezelfde crosvm-PID bleef actief. Apparaatbeheer rapporteerde voor de Red Hat VirtIO GPU 3D-controller dat het apparaat correct werkt.
+- **Bewijs:** logtags `VMNativeDisplay` en `DroidVMMonitor` rond 21:48–21:49 CET en lokale fysieke NexDock-opnamen van heropenen, fullscreen en de apparaatstatus. Terugleescontrole bevestigde module 1.2 en een draaiende helper.
+- **Beslissing:** v1.2 behouden. Bij een viewerwissel kan het beeld kort afwijken voordat de module corrigeert. Deze proef omvatte geen nieuwe guest- of hostboot of andere monitor.
