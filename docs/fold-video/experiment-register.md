@@ -2949,3 +2949,6 @@ De herstelde System-, Application-, Winlogon- en User Profile Service-logs ident
 - Bewijs en resultaat: toestel, kernelrelease en SHA-256 van de draaiende kernelconfiguratie matchen de build. Alle vier de bestanden kregen op het toestel dezelfde SHA-256. De live kernel bevat de gebruikte Gunyah-symbolen. `insmod` activeerde `gunyah_host_share_gki_6.18` en maakte `/dev/gunyah_share` met modus 0600. `rmmod` verwijderde het apparaat en de kernel meldde `0 parcels leaked`. Geen Windows- of Gunyah-gast gestart.
 - Aanvulling: de bestaande BTF-helper op de live RedMagic-kernel geeft voor de relevante Hugepage Reserve-functies hetzelfde resultaat als bij de bouw. De afwijkende typering betreft de van de 6.18-code uitgesloten CMA-tak. Vendorhooks blijven een runtimecontrole.
 - Volgende beslissing: laad de overige relevante modules één voor één en controleer herstel van instellingen. Doe de GPU- en Windows-start als aparte proef.
+
+#### RedMagic 6.18 — afzonderlijke udmabuf-laadproef
+De ingebouwde udmabuf werkt met een limiet van 64 MiB. Met de nieuwe module in uitsluitend `paramonly` ging die tijdelijk naar 128 MiB. De lijstlimiet bleef gelijk. Na `rmmod` stonden beide ingebouwde instellingen weer op hun oorspronkelijke waarde. Hiermee is laden en herstellen aangetoond. GPU-geheugentoevoer in een gast en de afwijkende override-modus blijven onbeproefd.
