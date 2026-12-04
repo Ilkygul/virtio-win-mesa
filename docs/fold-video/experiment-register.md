@@ -3166,3 +3166,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** tijdens directe projectie toonde de door Game Space gespiegelde NexDock-weergave de DroidVM-touchpadcontroller. DroidVM telde één USB-toetsenbord en nul USB-muizen. Deze route leverde geen bruikbare verbetering. Terug in de fullscreen GPU-console op de NexDock opende Shift+F10 via het NexDock-toetsenbord wel het Windows-contextmenu. Dezelfde VM-PID bleef draaien.
 - **Bewijs:** lokale HDMI-schermafbeeldingen van USB-detectie, het Windows-contextmenu en de definitieve GPU-weergave. Externe invoer beproefd via de apparaatnodes van de NexDock.
 - **Beslissing:** laat Windows in de fullscreen Virtio-GPU-console van Game Space. Gebruik Shift+F10 voor het contextmenu zolang rechtsklikken via deze Game Space-route als Android Terug eindigt.
+
+### 2026-12-04 — RedMagic NX819J: NexDock-resolutie werkt via live Virtio-GPU-modewissel
+
+- **Hypothese:** een live Virtio-GPU-modewissel kan het vaste VNC-startformaat 1280×720 vervangen door de werkelijke HDMI-mode zonder een Windows-herstart.
+- **Scenario:** bestaande draaiende 6 GiB Gunyah GPU-VM, Game Space en fullscreen VNC. Lees de actieve fysieke HDMI-mode 1920×1200/60 Hz en stuur die eenmaal naar crosvm scanout 0 via `gpu resize-display`.
+- **Resultaat:** crosvm accepteerde de wijziging, Windows koos de nieuwe mode en de VNC-framebuffer werd daadwerkelijk 1920×1200. NexDock toonde het huidige Windows-bureaublad. Game Space gebruikt daarnaast een logisch canvas van 2040×1200 dat Android projecteert op de fysieke 1920×1200. In de HDMI-capture bleven daardoor zijranden zichtbaar.
+- **Bewijs:** crosvm `list-displays`, VNC-framebufferformaat, Android DisplayManager en een lokale HDMI-capture. Broncontrole van DroidVM bevestigt dat de VNC-viewport in deze versie geen automatische guest-resize aanroept.
+- **Beslissing:** behoud de bewezen live GPU-modewissel. Test apart of het Game Space-canvas veilig en omkeerbaar op de fysieke HDMI-mode kan worden afgestemd, voordat de monitorvolging wordt geautomatiseerd.
