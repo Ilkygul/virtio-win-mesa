@@ -3134,3 +3134,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** normale kleuren na de herstart bevestigd. Met Ambient mode uit liepen de tellers van 184/951 naar 192/1320 in 12,30 s: 8/369 drops (2,2%) en circa 29,3 weergegeven browserframes per seconde. In hetzelfde filmgedeelte met Ambient mode aan en softwaredecode was dit 164/382 drops (43%). Video bleef op 480p30 en de buffer bleef boven 44 s.
 - **Bewijs:** lokale Stats for nerds-screenshots met beeld en meetintervallen, plus UI-screenshot van de opgeslagen Brave-flag.
 - **Beslissing:** houd Brave-softwaredecode en zet Ambient mode ook uit in het gewone Brave-venster. Handhaaf 480p zolang dit bewegend beeld met correcte kleuren en geringe drops reproduceert.
+
+### 2026-12-04 — RedMagic NX819J: definitieve Brave-instelling bevestigd in normaal venster
+
+- **Hypothese:** opgeslagen softwaredecode en uitgeschakelde Filmische belichting lossen de video-uitvoer ook bij gewoon Brave-gebruik op, terwijl WebGL hardwareversneld blijft.
+- **Scenario:** regulier Brave-venster na volledige herstart, met `Hardware-accelerated video decode` op Disabled en YouTube `Filmische belichting` uit. Officiële Big Buck Bunny-video, AV1/Opus op 854×480/30. Beeldtellers en Android-playback tegelijk uitgelezen.
+- **Resultaat:** normale kleuren. In 9,15 s hetzelfde reguliere afspeelvenster 11 van 274 frames gedropt (4,0%, circa 28,7 weergegeven browserframes/s). Referentie met oorspronkelijke instelling was 157/251 drops en groen/zwart. De Android-audio-opname bevatte de soundtrack. `brave://gpu` bevestigde software-videodecode en hardwareversnelde WebGL, WebGPU en compositing. De VM bleef draaien; de console hield `InvalidContextId` en enkele `ResourceUnmapBlob`-meldingen, zonder vastgelegde device-lost- of vCPU-crash in deze sessie.
+- **Bewijs:** lokale Stats for nerds-screenshots, audio-opname en Brave GPU-diagnose. 
+- **Beslissing:** instellingen behouden. De testvideo is gepauzeerd in de draaiende GPU-VM. Dit resultaat kwalificeert YouTube 480p en het gespeelde WebGL-spel; hogere resoluties en zware Windows-games zijn apart te kwalificeren.
