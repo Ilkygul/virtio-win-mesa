@@ -3086,3 +3086,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** opnieuw 6908/6908 MiB op 2 MiB-folio's. Gunyah gaf `ENOMEM` bij gastadres `0x221430000` en stopte de vCPU. Android bleef bereikbaar. De eerdere directe 7 GiB-proef blijft een eenmalig succes, geen herhaalbare app-instelling.
 - **Bewijs:** DroidVM-console `b63b18f2-a2ed-4800-a39e-371dbe809613` en logtijd 12:32:06 CET.
 - **Beslissing:** stop 7 GiB-proeven na twee app-mislukkingen. Herstel de schone CPU-overlay en controleer 6 GiB in de definitieve app-configuratie. Het bestaande 6 GiB GPU-profiel blijft beschikbaar.
+
+### 2026-12-04 — RedMagic NX819J: beide afgeronde DroidVM-profielen op 6 GiB
+
+- **Hypothese:** 6 GiB single LEND kan ook in het definitieve CPU-terugvalprofiel naar het bureaublad op de zelfstandige basisschijf.
+- **Scenario:** `Windows 11 RedMagic (Gunyah)`, twee vCPU's, 6144 MiB, eenvoudige framebuffer en beveiligde lokale DroidVM-console. Schone CPU-overlay opnieuw gebaseerd op `RedMagic-Gunyah-Basis.qcow2`. Het GPU-profiel behield zijn gecontroleerde netwerk- en geluidsconfiguratie.
+- **Resultaat:** 5884 MiB op 2 MiB-folio's voorbereid en Windows 11 Pro-bureaublad bereikt. Android had ongeveer 3,6 GiB `MemAvailable`. Windows is via de gast afgesloten. Beide RedMagic-profielen bleven in de app geregistreerd op 6144 MiB en stonden na de proef op `STOPPED`. Geen nieuwe kernelpanic. Alle vier de kandidaten in de RedMagic-map slagen voor de SHA-256-controle.
+- **Bewijs:** DroidVM-console `b63b18f2-a2ed-4800-a39e-371dbe809613`, werkend bureaublad, overgang naar `STOPPED` om 12:35:24 CET en apparaatcontrole van de modulechecksums.
+- **Beslissing:** gebruik `Windows 11 RedMagic (Gunyah GPU)` voor normaal gebruik, met `Windows 11 RedMagic (Gunyah)` als CPU-terugval. Langdurige 3D- en videobelasting zijn open. De Fold-VM is intact.
