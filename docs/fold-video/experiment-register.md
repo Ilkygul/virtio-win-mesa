@@ -3246,3 +3246,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de oude crosvm eindigde met code 0 en de nieuwe crosvm ging naar RUNNING. Native Display verbond op 1280×720. Tijdens de Windows-boot bleef het videobeeld zwart en raakte de virtio-blk-queue een gelende geheugenpagina (`get_avail_index`, `GuestMemoryRegion`). De app toonde de melding over ontbrekende gastkernfunctionaliteit. Threadnaam onder `/proc/<pid>/task/<tid>/comm` bevestigt virtio-blk. De ontvangen resize-aanvraag leverde in deze sessie geen Windows-scanout van 1280×2192 op.
 - **Bewijs:** DroidVM/virtio-log rond 20:43–20:44 CET, VM-exitstatus 0 van de voorafgaande sessie en lokale schermopname. Causaliteit tussen vroeg openen en de virtio-blk-fout is nog onbewezen.
 - **Beslissing:** herstel de VM en start dezelfde configuratie één keer met een nieuw onderscheidend scenario, waarbij Windows eerst tijd krijgt om zijn drivers te initialiseren voordat de native console wordt geopend.
+
+### 2026-12-04 — RedMagic NX819J: koude Windows-start met later geopend Native Display
+
+- **Hypothese:** bij dezelfde VM-instellingen kan Windows volledig opstarten als de native console pas na de eerste Windows-scanout wordt aangekoppeld.
+- **Kandidaat en scenario:** de vastgelopen VM vertoonde in de seriële uitvoer een Windows MEMORY_MANAGEMENT-stopcode 0x1A. Gestopt via de normale DroidVM-besturing nadat de gast niet op ACPI-afsluiten reageerde. Daarna hetzelfde 6144 MiB-profiel gestart en de Virtio-GPU-console circa 37 seconden na RUNNING geopend. Appvoorkeur No keyboard en auto-resize behouden.
+- **Resultaat:** Windows kreeg netwerk en de scanout 1856×1392 vóór het openen van de console. Native Display toonde de aanmelding en daarna het bureaublad op 1280×2192. In de bemonsterde opname is één korte beeldvervorming bij de overgang zichtbaar, zonder dubbele bureaubladweergave daarna. In deze sessie geen nieuwe `get_avail_index`-fout voor gelend geheugen.
+- **Bewijs:** lokale schermopname en logs rond 20:46–20:47 CET, Windows-scanout en een bereikbare buur op de VM-bridge.
+- **Beslissing:** herhaal alleen het late-open-scenario na een nette afsluiting vanuit een werkend Windows, omdat deze geslaagde proef volgde op herstel van een gecrashte gast. Verifieer ook portret en landschap na de nieuwe start.
