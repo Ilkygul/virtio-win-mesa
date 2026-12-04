@@ -3390,3 +3390,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de rechtsklik opende het Windows-videocontextmenu, zonder de Native Display-console te verlaten. Beide langdurige wielknopacties wisselden aantoonbaar tussen Android en Windows. Het openen van het menu gaf de muis automatisch vrij en terugkeer naar Native Display koppelde haar opnieuw. Dezelfde crosvm-PID bleef actief. De Touch-voorkeur bleef op 0.
 - **Bewijs:** NexDock-opname met Windows-contextmenu, ongewijzigde VM-PID 13017 en DroidVMMouse-meldingen van overname en vrijgave rond 22:41–22:42 CET.
 - **Beslissing:** v1.4 behouden. De grab omvat uitsluitend de relatieve NexDock-muisinterface. Multitouch op het aanraakscherm en native Windows-touchpadgestures zijn apart en niet als geslaagd afgetekend. Deze module-update is live getest en omvat geen Android-herstart.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: dedicated-muisproef op verzoek teruggedraaid
+
+- **Aanleiding:** de gebruiker bedoelde het ingebouwde NexDock-touchpad. Het werkt niet goed in zijn gebruik. De proef nam de USB-node Mouse over. Het fysieke Touchpad heeft een afzonderlijke inputnode en was niet het doel van die grab.
+- **Herstel:** beëindig de dedicated-muishelper, herstel KernelSU-displaymodule v1.2 uit de herstelkopie en zet Native Display terug op Tablet (waarde 2). De lokale modulebestanden zijn gelijk aan de herstelde versie.
+- **Resultaat:** de release staat in het log, de muishelper is weg, en het displayprofiel blijft 2048×1204 volgen. Windows bleef op dezelfde crosvm-PID draaien. De eerder gevalideerde crosvm-build voor resolutie en kleur blijft 20749920.
+- **Bewijs:** ADB-leescontrole van de twee ingevoerde USB-nodes, moduleversie, Native Display-voorkeur, crosvm-hash en actieve Windows-PID.
+- **Beslissing:** behoud de eerdere displayoplossing en de standaardroute voor het touchpad.
