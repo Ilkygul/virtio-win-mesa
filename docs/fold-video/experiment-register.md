@@ -3294,3 +3294,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** 1546 samples, nul verloren, 3,436 seconden gebruikers-CPU in 7,004 seconden wandtijd. `copy_from_frame` 89,59% en `__memcpy_aarch64_nt` 8,93% van de samples. Dit onderbouwt kopieerkosten van ongeveer een halve CPU-kern. De aanvankelijk geselecteerde SurfaceFlinger-laag gaf te weinig timestamps voor een betrouwbare uitspraak over geleverde beelden.
 - **Bewijs:** simpleperf en DroidVM-log van de huidige run, plus lokale screenshots boven het interne scherm.
 - **Beslissing:** test één keer de gebundelde GPU-blit-provider als die beschikbaar is. Controleer het effectieve transport en vergelijk dezelfde korte beweging. Herstel CPU-kopie bij incompatibiliteit of een ontbrekende verbetering.
+
+### 2026-12-04 — RedMagic NX819J: Turnip GPU-blit valt terug op CPU-kopie
+
+- **Hypothese:** de bij de app geleverde Turnip-provider kan de virtuele scanout importeren en de gemeten CPU-kopie verminderen.
+- **Kandidaat en scenario:** behoud 6272 MiB en 384/384 MiB GPU-pools, kies Turnip als blit-provider en GPU-blit als transport voor alleen het native Virtio-GPU-scherm. Eén volledige Windows-stop en nieuwe DroidVM-start. Open Native Display op het interne scherm na de gastboot.
+- **Resultaat:** crosvm laadde `libvulkan_freedreno.so`, maar de M1-proef mislukte en DMA-BUF-import was onbeschikbaar. Dezelfde start viel terug op CPU-kopie; Windows en Native Display bereikten het bureaublad. Een vergelijking van vloeiendheid tussen CPU en GPU kon daardoor niet plaatsvinden.
+- **Bewijs:** crosvm-log rond 21:12:45 CET en daarna het zichtbare Windows-bureaublad. CPU-profiel byte-identiek teruggezet. Dezelfde crosvm-PID bleef actief tijdens het heropenen van de Android-viewer. Een schermtik hertekende Windows Start na een korte zwarte weergave.
+- **Beslissing:** CPU-kopie behouden. Geen tweede provider proberen binnen de korte proef. Een volgende GPU-blit-proef vraagt een kandidaat met aantoonbare DMA-BUF-import op deze hardware.
