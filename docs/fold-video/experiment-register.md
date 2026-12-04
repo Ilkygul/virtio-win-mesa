@@ -2966,3 +2966,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Scenario en resultaat:** exacte ARM64-herbouw op de bouw-pc, gevolgd door vergelijking met het live Android-crashlog en overdracht naar de RedMagic. De gecompileerde callback bevat nu `0xb87048a7`, exact het verwachte type uit `SYSTEM_LAST_KMSG` van 11:44:17 CET. De vorige kandidaat had `0x6394e3f8`. Alle 71 symboolversies kloppen, en de vier SHA-256-sommen zijn op de RedMagic nagerekend.
 - **Bewijs:** `reserve-cfi-check.log`, `module-abi-check.log`, `SHA256SUMS` en de patch in `/sdcard/DroidVM/Migratie-Fold/RedMagic-kandidaten-6.18.21/`. Het oude bestand staat apart onder `diagnose/` zonder `.ko`-extensie.
 - **Beslissing:** de gecorrigeerde kandidaat laadt nog nergens automatisch. Eerst één losse laadproef met de pool op nul zodra bestaande KernelSU-toegang weer beschikbaar is. Daarna pas Windows, GPU en hogere RAM-toewijzing testen met de tijdelijke VM-kopie.
+
+### 2026-12-04 — RedMagic NX819J: Hugepage Reserve gecorrigeerde kandidaat laadt en ontlaadt
+
+- **Hypothese:** de aangepaste callback overleeft het verlaten van processen met de Gunyah-hooks actief.
+- **Kandidaat:** `gh_hugepage_reserve.ko` SHA-256 `d311785f1d888637e4ecf04c45da8e99968189789ddf5c32ee4e29b9b4f2ee5f`; de gebruiker herstelde de bestaande KernelSU-toegang vóór de proef.
+- **Scenario:** losse USB-ADB-laadproef met `pool_want=0 pool_want_with_cma=0 refill_enable=0 boot_acquire=0 disable_kapi=kallsyms_lookup_name`, meerdere korte processen laten stoppen, parameters uitlezen en de module verwijderen.
+- **Resultaat en bewijs:** kerneluptime 526–530 s, zelfde boot-ID. `hooks: serve=1 create=1 destroy=1 reclaim=1 exit=1 free=1`, `pool_total=0`, `active_vms=0`, `/dev/gh_pinprobe ready`, `unloaded`. ADB bleef beschikbaar. Geen Windows-sessie gestart.
+- **Beslissing:** de CFI-correctie is op het toestel bevestigd. Voor een volgende start eerst de eerdere Gunyah-fout bij VM-start lokaliseren en alleen een test met een gewijzigde, onderbouwde configuratie doen op de RedMagic-kopie.
