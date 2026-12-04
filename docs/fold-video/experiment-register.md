@@ -2958,3 +2958,11 @@ De module werd eenmalig aangeboden met `pool_want=0`, `pool_want_with_cma=0` en 
 
 ##### Crashlog Hugepage Reserve
 Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CFI-fout. `__traceiter_sched_process_exit` riep `gh_process_exit_cb` aan en verwachtte type-ID `0xb87048a7`. De kandidaat gebruikt een oudere callbackhandtekening. De aanpassing volgt de bij 6.18 geleverde tracepointdefinitie en moet het CFI-type-ID van de draaiende kernel opleveren. De originele kandidaat blijft buiten gebruik.
+
+### 2026-12-04 — RedMagic NX819J, kernel 6.18: correctie van Hugepage Reserve na CFI-panic
+
+- **Hypothese:** een callback met het extra kernelargument `bool group_dead` voorkomt de vastgelegde CFI-typefout bij `sched_process_exit`. De gegenereerde typecheck zit nu in de build.
+- **Kandidaat:** `gh_hugepage_reserve.ko` SHA-256 `d311785f1d888637e4ecf04c45da8e99968189789ddf5c32ee4e29b9b4f2ee5f`, voor `6.18.21-android17-5-gedb80646c73d-ab16663371-4k`.
+- **Scenario en resultaat:** exacte ARM64-herbouw op de bouw-pc, gevolgd door vergelijking met het live Android-crashlog en overdracht naar de RedMagic. De gecompileerde callback bevat nu `0xb87048a7`, exact het verwachte type uit `SYSTEM_LAST_KMSG` van 11:44:17 CET. De vorige kandidaat had `0x6394e3f8`. Alle 71 symboolversies kloppen, en de vier SHA-256-sommen zijn op de RedMagic nagerekend.
+- **Bewijs:** `reserve-cfi-check.log`, `module-abi-check.log`, `SHA256SUMS` en de patch in `/sdcard/DroidVM/Migratie-Fold/RedMagic-kandidaten-6.18.21/`. Het oude bestand staat apart onder `diagnose/` zonder `.ko`-extensie.
+- **Beslissing:** de gecorrigeerde kandidaat laadt nog nergens automatisch. Eerst één losse laadproef met de pool op nul zodra bestaande KernelSU-toegang weer beschikbaar is. Daarna pas Windows, GPU en hogere RAM-toewijzing testen met de tijdelijke VM-kopie.
