@@ -3110,3 +3110,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** groene en blokkerige beelden, daarna een zwart video-oppervlak terwijl de webinterface zichtbaar bleef. Teller liep in 8,36 s van 120/781 naar 277/1032 weggevallen frames (157/251 in het interval); de videobuffer was 42–50 s. Audio-opname bevatte daadwerkelijk YouTube-geluid (piek -7,2 dBFS). De console logde `InvalidContextId` bij video/browserscenario, maar de oorzaak is nog niet uitsluitend aan die logmelding toe te schrijven.
 - **Bewijs:** lokale Stats for nerds-opnamen en audioanalyse, crosvm-log rond 12:41:42–12:42:11 CET.
 - **Beslissing:** probeer één gerichte Brave-variant zonder versnelde videodecodering en vergelijk beeld en frametellers op dezelfde clip. Laat de virtio-GPU en algemene browserversnelling verder beschikbaar.
+
+### 2026-12-04 — RedMagic NX819J: Brave-softwaredecode herstelt kleur en beeld
+
+- **Hypothese:** hardware-videodecodering in Brave veroorzaakt de groene en zwarte YouTube-uitvoer. De afzonderlijke Chromium-schakelaar voor softwaredecode laat algemene browser- en WebGL-versnelling beschikbaar.
+- **Scenario:** dezelfde GPU-VM en Blender-video, nieuwe Brave-privésessie met `--disable-accelerated-video-decode`. YouTube bleef op AV1/Opus 854×480/30. Zelfde kijkvenster.
+- **Resultaat:** veranderende filmbeelden met normale kleuren verschenen. In 12,73 s liep de teller van 141/913 naar 305/1295: 164/382 (43%) gedropt, ongeveer 17 berekende niet-gedropte frames/s. Baseline had 157/251 (63%) drops en groen/zwart. Kleur is hersteld, video blijft schokken. De buffer bleef boven 42 s.
+- **Bewijs:** twee lokale Stats for nerds-schermafbeeldingen met normaal beeld, dezelfde codec en resolutie.
+- **Beslissing:** behoud de gerichte decode-instelling als Brave die via flags aanbiedt. Meet game en tegelijk host/guestbelasting. Test hoogstens één gerichte CPU- of presentatievariant als uit de meting een concrete aanleiding blijkt.
