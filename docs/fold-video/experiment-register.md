@@ -3302,3 +3302,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** crosvm laadde `libvulkan_freedreno.so`, maar de M1-proef mislukte en DMA-BUF-import was onbeschikbaar. Dezelfde start viel terug op CPU-kopie; Windows en Native Display bereikten het bureaublad. Een vergelijking van vloeiendheid tussen CPU en GPU kon daardoor niet plaatsvinden.
 - **Bewijs:** crosvm-log rond 21:12:45 CET en daarna het zichtbare Windows-bureaublad. CPU-profiel byte-identiek teruggezet. Dezelfde crosvm-PID bleef actief tijdens het heropenen van de Android-viewer. Een schermtik hertekende Windows Start na een korte zwarte weergave.
 - **Beslissing:** CPU-kopie behouden. Geen tweede provider proberen binnen de korte proef. Een volgende GPU-blit-proef vraagt een kandidaat met aantoonbare DMA-BUF-import op deze hardware.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: live herstel van gestreept Native Display
+
+- **Hypothese:** Native Display zet de al uitgelijnde gastmodus terug naar de 2040 pixels brede Android-canvas. De Windows-VM draait nog. De strepen zitten in de scanout.
+- **Kandidaat en scenario:** behoud de draaiende Gunyah/Neptune-sessie en de bestaande Game Space-projectie. Vraag via de bestaande crosvm-socket uitsluitend scanout 0 op 2048×1204 aan. Controleer het fysieke NexDock-beeld.
+- **Resultaat:** de scanoutadvertentie veranderde van 2040×1200 naar 2048×1204. Het gestreepte beeld verdween en de Windows-taakbalk en pictogrammen verschenen normaal, zonder gastrestart.
+- **Bewijs:** fysieke HDMI-opnamen en crosvm-log rond 21:44–21:46 CET. De displaymodule had 2048×1204 al op de nieuwe VM-socket toegepast. Bij het openen van Native Display vroeg de app vervolgens 2040×784 en daarna 2040×1200 aan. De bestaande displaymodule controleerde een eerder toegepaste monitormodus niet opnieuw.
+- **Beslissing:** corrigeer de bestaande displaymodule wanneer de dockconfiguratie gelijk blijft en de gastmodus daarna afwijkt. Test opnieuw openen via Game Space en behoud de bestaande ongedockte route.
