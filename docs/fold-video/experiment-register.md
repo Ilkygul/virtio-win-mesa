@@ -3102,3 +3102,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** normale systeem- en mapiconen, teksten en knoppen waren zichtbaar. Na een koude start was Verkenner Home na ongeveer 3 s nog deels leeg en verscheen daarna volledig. Een reeds geopende lokale mapwisseling naar Downloads was zichtbaar in de korte opname erna. Instellingen liet eerst het opstartlogo zien en hertekende Home, Systeem en Geluid correct. De Windows-testtoon kwam aantoonbaar in Android aan: opname in rust piek -91 dBFS, tijdens testtoon -0,1 dBFS, met Android-route `AUDIO_DEVICE_OUT_SPEAKER`. ADB was bereikbaar tijdens schermvergrendeling.
 - **Bewijs:** lokale schermbeelden en korte testtoonopname in de RedMagic-proefmap, plus het Android-audioroutelog. 
 - **Beslissing:** behoud de audio-instellingen. Meet browserbeelden en interactie afzonderlijk om de zichtbare initiële wachttijd en eventuele afspeelproblemen te lokaliseren.
+
+### 2026-12-04 — RedMagic NX819J: YouTube in Brave reproduceert kleur- en framefout
+
+- **Hypothese:** standaard Brave gebruikt de bestaande GPU-driver voor normaal YouTube-afspelen.
+- **Scenario:** huidig Gunyah GPU-profiel met 6 GiB, Brave privévenster zonder gewijzigde versnelling, officiële Blender-video Big Buck Bunny. YouTube koos AV1/Opus op 854×480/30. Beeld twee keer uitgelezen via Stats for nerds. Android-playback apart 15 s digitaal opgenomen.
+- **Resultaat:** groene en blokkerige beelden, daarna een zwart video-oppervlak terwijl de webinterface zichtbaar bleef. Teller liep in 8,36 s van 120/781 naar 277/1032 weggevallen frames (157/251 in het interval); de videobuffer was 42–50 s. Audio-opname bevatte daadwerkelijk YouTube-geluid (piek -7,2 dBFS). De console logde `InvalidContextId` bij video/browserscenario, maar de oorzaak is nog niet uitsluitend aan die logmelding toe te schrijven.
+- **Bewijs:** lokale Stats for nerds-opnamen en audioanalyse, crosvm-log rond 12:41:42–12:42:11 CET.
+- **Beslissing:** probeer één gerichte Brave-variant zonder versnelde videodecodering en vergelijk beeld en frametellers op dezelfde clip. Laat de virtio-GPU en algemene browserversnelling verder beschikbaar.
