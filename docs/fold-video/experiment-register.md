@@ -3318,3 +3318,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de module herstelde 2040×784 naar 2048×1204 binnen 1,62 s na heropenen. Na fullscreen herstelde de module 2040×1200 naar 2048×1204 binnen 2,26 s. De fysieke HDMI-capture toont opnieuw een leesbaar en schermvullend Windows-bureaublad. Dezelfde crosvm-PID bleef actief. Apparaatbeheer rapporteerde voor de Red Hat VirtIO GPU 3D-controller dat het apparaat correct werkt.
 - **Bewijs:** logtags `VMNativeDisplay` en `DroidVMMonitor` rond 21:48–21:49 CET en lokale fysieke NexDock-opnamen van heropenen, fullscreen en de apparaatstatus. Terugleescontrole bevestigde module 1.2 en een draaiende helper.
 - **Beslissing:** v1.2 behouden. Bij een viewerwissel kan het beeld kort afwijken voordat de module corrigeert. Deze proef omvatte geen nieuwe guest- of hostboot of andere monitor.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: rood en blauw omgewisseld in Native Display
+
+- **Hypothese:** de vreemde kleuren komen uit de Virtio-GPU-beeldkopie en zijn al zichtbaar vóór de fysieke displaykalibratie.
+- **Kandidaat en scenario:** behoud de draaiende Gunyah/Neptune-VM en open een lokaal Windows-testvenster met vier vlakken in de volgorde rood, groen, blauw, grijs. Lees de Android-capture van de fysieke HDMI-uitgang en de crosvm-log.
+- **Resultaat:** de opname toont blauw, groen, rood, grijs. Linux/Android-kleurinstellingen en de Windows-driver zijn voor deze meting niet gewijzigd.
+- **Bewijs:** lokale HDMI-capture rond 21:53 CET. De crosvm-log volgt voor de desktop de CPU-weg `transfer_read` en meldt een AR24-scanout. De afbeelding bevat al de rood/blauw-verwisseling.
+- **Beslissing:** test een omkeerbare, profielgebonden correctie in het crosvm-readbackpad. Onderschep onuitgelijnde resizes vóór ze aan Windows worden aangeboden, terwijl de displaymodule de aangesloten monitor blijft volgen.
