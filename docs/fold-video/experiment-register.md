@@ -3270,3 +3270,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** `Win32_OperatingSystem.TotalVisibleMemorySize` stijgt van 5.495.992 naar 5.627.064 KiB (+131.072 KiB, exact 128 MiB). De Red Hat VirtIO GPU 3D-controller meldt OK / foutcode 0. Het bestaande bureaublad verschijnt via Native Display op 1280×2192.
 - **Bewijs:** Windows PowerShell en effectieve crosvm-reserveringen rond 20:57–20:58 CET. Eerste poging brak af voordat crosvm startte doordat de achtergrondservice uit stond; starten van de dienst via DroidVM herstelde dit.
 - **Beslissing:** 384 MiB Venus behouden. Test vervolgens alleen virtuele VRAM en de bijbehorende vaste prealloc samen op 384 MiB, met gast-RAM nog op 6144 MiB.
+
+### 2026-12-04 — RedMagic NX819J: virtuele VRAM 384 MiB bij 6144 MiB VM-RAM
+
+- **Hypothese:** 512 → 384 MiB voor de vaste virtuele VRAM verlaagt de extra GPU-backings met 128 MiB. Bij dezelfde VM-toekenning blijft het in Windows zichtbare werkgeheugen gelijk.
+- **Kandidaat en scenario:** `gpu_guest_pool_mb` en de vaste `gpu_guest_prealloc_mb` samen naar 384. Venus 384, VM-RAM 6144 en SWIOTLB 256 MiB behouden. Windows normaal afgesloten en opnieuw via DroidVM gestart. Native Display en de GPU-controller getoetst op het ingebouwde scherm.
+- **Resultaat:** crosvm bevestigt 384 MiB vaste gast-GPU-reservering en 384 MiB Venus. Windows blijft 5.627.064 KiB bruikbaar RAM rapporteren. De Red Hat VirtIO GPU 3D-controller meldt OK / foutcode 0 en Native Display toont het bureaublad. In deze proef is geen zware 3D-belasting opgewekt.
+- **Bewijs:** gemeten PowerShell-waarden, effectieve crosvm-geheugenregio's en boot-/displaylog rond 21:00–21:01 CET.
+- **Beslissing:** test 6272 MiB VM-RAM met beide GPU-reserveringen op 384 MiB. Zo blijft het geconfigureerde totaal van VM-RAM plus extra virtuele VRAM 6656 MiB, gelijk aan de oorspronkelijke 6144 + 512 MiB.
