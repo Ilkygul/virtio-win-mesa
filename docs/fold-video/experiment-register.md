@@ -2990,3 +2990,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** UEFI startte de Windows-loader van de virtio-schijf. Windows Boot Manager stopte op `0xc0000001`. De eenvoudige framebuffer bleef zwart. crosvm kon na ongeveer 50 s met exitcode 0 stoppen; Android-boot-ID en grootte en mtime van de basis-QCOW2 bleven gelijk. Geen nieuwe vCPU-ENOMEM of reclaim-code 111 gezien.
 - **Bewijs:** `/data/local/tmp/codex-gunyah-windows.gAerNn/{serial1,sbsa,crosvm,kernel-after}.log`, waarin Boot0002 en de exacte Windows-melding staan.
 - **Beslissing:** probeer 4096 MiB en twee vCPU's met single LEND en een verse overlay volgens de [minimumvereisten van Windows 11](https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements). Bij dezelfde Windows-melding eerst de bootketen vergelijken met de werkende software-VM.
+
+### 2026-12-04 — RedMagic NX819J: 4 GiB Gunyah haalt dezelfde Windows-loader
+
+- **Hypothese:** 4 GiB en twee vCPU's met single LEND halen de Windows-minimumeisen voor RAM en aantal vCPU's en vermijden de eerdere geheugenfout.
+- **Scenario:** dezelfde opzet, een verse write-overlay op de oorspronkelijke RedMagic-kopie, 4096 MiB, twee vCPU's. Stop bij een bootfout.
+- **Resultaat:** 3836 MiB met 2 MiB-folio's voorbereid; Gunyah startte, UEFI startte de Windows-loader en de loader meldde opnieuw `0xc0000001`. crosvm stopte met status 0; Android-boot-ID en basisimage bleven gelijk. 4 GiB is bruikbaar tot Windows Boot Manager.
+- **Bewijs:** `/data/local/tmp/codex-gunyah-windows.MaV86A/{serial1,sbsa,crosvm,kernel-after}.log`.
+- **Beslissing:** geen tweede RAM-verhoging om deze bootfout op te lossen. Gebruik nu een aparte overlay op de eerder herstelde TCG-variant met dezelfde 4 GiB Gunyah-configuratie, om de staat van de Windows-disk te isoleren.
