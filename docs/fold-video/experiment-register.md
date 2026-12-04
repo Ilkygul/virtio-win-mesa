@@ -3198,3 +3198,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** VNC en Windows werden 2048×1204 met een leesbaar bureaublad. De HDMI-capture toont geen zichtbare zijbalken meer. De NexDock blijft fysiek 1920×1200/60 Hz uitzenden. De vorige 2040×1200-mode had wel reproduceerbare diagonale beeldcorruptie.
 - **Bewijs:** lokale HDMI-capture, VNC-framebufferformaat, actieve Android HDMI-mode en dezelfde VM-sessie.
 - **Beslissing:** gebruik de uitgelijnde Game Space-verhouding uitsluitend als Android een gecorrigeerde child-mode adverteert en daadwerkelijk op dat canvas projecteert. Volg anders de fysieke monitor, met begrensde GPU-belasting en proportionele fitting.
+
+### 2026-12-04 — RedMagic NX819J: automatische HDMI-modekeuze voor de Windows GPU-VM
+
+- **Hypothese:** een lokale KernelSU-startservice kan crosvm op een stabiele HDMI-modus laten reageren zonder de Windows-sessie of Android-projectie om te zetten.
+- **Kandidaat en scenario:** `redmagic_droidvm_display` v1.1. Lees de fysieke HDMI-mode en alleen bij aantoonbaar actieve Game Space-anisotropiecorrectie het bijbehorende canvas. Valideer twee consistente snapshots, laat onbekende of dubbelzinnige topologie ongemoeid en begrens de gastmode. Bij loskoppelen na een gedetecteerde monitor volgt het bestaande telefoonformaat 1280×720. Herstart alleen de helper terwijl de VM op de bewezen 1920×1200-mode draait.
+- **Resultaat:** de werkende helper koos zelf weer 2048×1204 binnen vijf seconden, terwijl HDMI 1920×1200/60 Hz bleef. De Windows-framebuffer vult de NexDock in Game Space zonder zijbalken. Dezelfde crosvm-PID en 6144 MiB bleven in gebruik. NexDock-toetsenbord, cursorbeweging en linksklik zijn na de resize gecontroleerd.
+- **Bewijs:** lokale vóór/na-capture, crosvm-, HDMI- en helperuitlezing. Tests met geregistreerde en aangepaste Android-uitvoer dekten 1080p, 1366×768, 4K, ultrawide, portret en twee displays. Een gesimuleerde volgorde dekte loskoppelen, opnieuw koppelen en een afgebroken Android-dump. Andere fysieke monitors en een Android-herstart zijn nog niet getest.
+- **Beslissing:** behoud de service op de RedMagic. Gebruik alleen de begrensde, uitgelijnde mode voor gewijzigde monitors. Doe de volgende fysieke hotplug-controle met een tweede scherm zodra dat is aangesloten.
