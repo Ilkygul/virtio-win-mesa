@@ -3374,3 +3374,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de rechtsklik op het Windows-videovenster opende het videocontextmenu binnen Windows. Game Space bleef in de Native Display-console. De Android-muisaanwijzer was in deze opname weg, de Windows-aanwijzer was zichtbaar. Na afloop is de inputnode vrijgegeven. Touchpad en touchscreen waren buiten deze grab.
 - **Bewijs:** lokale NexDock-capture, actieve VMNativeDisplayActivity op het externe scherm en log met knop 273 neer/op en drie afgeleverde events.
 - **Beslissing:** integreer deze muisroute alleen voor de geïdentificeerde NexDock, de Gunyah GPU-VM en het voorgrondvenster van Native Display. Voeg een vrijgave met Ctrl+Alt+L toe.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: automatische muisroute werkt, toetsenbordshortcut is onbetrouwbaar
+
+- **Hypothese:** dezelfde evdev-muisroute kan automatisch starten voor Native Display. De toetsenbordshortcut kan de muis weer vrijgeven.
+- **Kandidaat en scenario:** displaymodule v1.3 start de relatieve muisroute live. Verplaats de muis, stuur een rechtermuisknop en test Ctrl+Alt+L via de fysieke toetsenbordnode.
+- **Resultaat:** de module pakte de relatieve muis automatisch op. Windows ontving de rechtsklik en toonde het videocontextmenu. De toetsenbordshortcut leidde niet tot een vrijgave in de actieve route.
+- **Bewijs:** modulelog voor automatisch overnemen, NexDock-capture met het Windows-videocontextmenu en twee onbeantwoorde testchords.
+- **Beslissing:** gebruik de rechtstreeks waargenomen middelste muisknop als betrouwbare wisselbediening. Behoud automatische vrijgave bij verlaten van Native Display en fysiek loskoppelen.
