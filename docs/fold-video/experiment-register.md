@@ -2955,3 +2955,6 @@ De ingebouwde udmabuf werkt met een limiet van 64 MiB. Met de nieuwe module in u
 
 #### RedMagic 6.18 — afzonderlijke Hugepage Reserve-proef bij een lege pool
 De module werd eenmalig aangeboden met `pool_want=0`, `pool_want_with_cma=0` en automatische vulling uit. Tijdens `insmod` viel wifi-ADB weg. Rechtstreeks USB-ADB was daarna bereikbaar met minder dan een minuut uptime. Android gaf `kernel_panic,oops_-_cfi:_fatal_exception`. Er draaide geen virtuele machine en er was geen bootmodule geconfigureerd. Deze kandidaat niet opnieuw laden. Lees eerst het bewaarde crashlog en bepaal de precieze aanroep die CFI afwees.
+
+##### Crashlog Hugepage Reserve
+Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CFI-fout. `__traceiter_sched_process_exit` riep `gh_process_exit_cb` aan en verwachtte type-ID `0xb87048a7`. De kandidaat gebruikt een oudere callbackhandtekening. De aanpassing volgt de bij 6.18 geleverde tracepointdefinitie en moet het CFI-type-ID van de draaiende kernel opleveren. De originele kandidaat blijft buiten gebruik.
