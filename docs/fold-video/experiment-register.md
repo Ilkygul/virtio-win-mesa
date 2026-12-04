@@ -3190,3 +3190,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de VNC-framebuffer werd 2040×1200 maar het beeld vertoonde diagonale beeldcorruptie. Terugzetten naar 1920×1200 herstelde Windows-beeld meteen en behield de sessie. De oorzaak van de corruptie is niet geïsoleerd.
 - **Bewijs:** fysieke HDMI-active-mode, VNC-framebufferformaten en lokale screenshots vóór/tijdens/na de resize.
 - **Beslissing:** volg fysieke modes, begrens de guest-pixelbelasting en kies conservatief een breedte deelbaar door 64 pixels. Laat Game Space zijn eigen canvas beheren. Geen 2040×1200 als automatisch doel.
+
+### 2026-12-04 — RedMagic NX819J: NexDock geheel gevuld met een uitgelijnde gastmode
+
+- **Hypothese:** 2048×1204 houdt vrijwel exact de door Android gecorrigeerde verhouding van 2040×1200, terwijl de breedte uitgelijnd is voor 32-bit scanout.
+- **Scenario:** dezelfde draaiende VM en fullscreen Game Space-Virtio-GPU-console, één live resize naar 2048×1204. Controleer het VNC-beeld en de fysieke HDMI-mode.
+- **Resultaat:** VNC en Windows werden 2048×1204 met een leesbaar bureaublad. De HDMI-capture toont geen zichtbare zijbalken meer. De NexDock blijft fysiek 1920×1200/60 Hz uitzenden. De vorige 2040×1200-mode had wel reproduceerbare diagonale beeldcorruptie.
+- **Bewijs:** lokale HDMI-capture, VNC-framebufferformaat, actieve Android HDMI-mode en dezelfde VM-sessie.
+- **Beslissing:** gebruik de uitgelijnde Game Space-verhouding uitsluitend als Android een gecorrigeerde child-mode adverteert en daadwerkelijk op dat canvas projecteert. Volg anders de fysieke monitor, met begrensde GPU-belasting en proportionele fitting.
