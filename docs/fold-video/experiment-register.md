@@ -3014,3 +3014,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** het Windows 11-bureaublad verscheen via Native Display. Schermtik opende het Windows-startmenu. Afsluiten via het Windows-menu stopte de enige crosvm na de shutdown en DroidVM meldde `STOPPED` om 12:03:15 CET. Het werkende profiel staat naast de vorige VM-registratie.
 - **Bewijs:** DroidVM-daemon- en console-uitvoer voor `b63b18f2-a2ed-4800-a39e-371dbe809613`; gerenderde desktop en invoer lokaal bevestigd.
 - **Beslissing:** gebruik dit profiel als terugval voor display en bewaar het tijdens de GPU- en RAM-proeven.
+
+### 2026-12-04 — RedMagic NX819J: standaard VirGL/Venus haalt geen Windows-bureaublad
+
+- **Hypothese:** standaard crosvm VirGL/Venus met 64 MiB GPU-gastpool en 128 MiB Venus-hostpool kan de bestaande Windows-driver op de Adreno 850 laten presenteren.
+- **Scenario:** aparte overlay op de werkende RedMagic-VM; 4 GiB single LEND en twee vCPU's. Virtio-GPU en CPU-framebuffer afzonderlijk bekeken in lokale VNC.
+- **Resultaat:** crosvm initialiseert de Adreno 850 en de pools. Het virtio-GPU-scherm toonde corrupte pixels; de CPU-framebuffer bleef op de Windows-laadanimatie. Herhaalde `CtxDestroy/InvalidContextId` en een `ResourceUnmapBlob`-fout. Na ongeveer 83 s via de socket gestopt, crosvm-exit 0. Android-boot-ID en de onderliggende werkende schijven bleven gelijk. 3D en de Windows-displaydriver zijn niet gevalideerd.
+- **Bewijs:** `/data/local/tmp/codex-gunyah-windows.4nV1HP/{crosvm,serial1,sbsa,kernel-after}.log`, twee lokale framebufferbeelden.
+- **Beslissing:** standaard VirGL/Venus uit laten voor het werkende profiel. Test RAM onafhankelijk. Een volgende GPU-proef moet een concrete afwijking onderzoeken tussen de Fold-renderer/Neptune-configuratie en de RedMagic-stack.
