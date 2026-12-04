@@ -3222,3 +3222,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** Windows sloot af met crosvm-exit 0. Dezelfde DroidVM-daemon verwerkte de volgende start zonder waarschuwing en Windows toonde het bestaande bureaublad op het interne scherm. De Windows-startknop reageerde op een schermtik in de eerste sessie. Tijdens de tweede sessie werd 1280×1776 opnieuw bereikt. Direct na de resolutiewissel was kort een dubbel beeld te zien dat bij de volgende controle weg was. De eerder gelogde fout bij het sluiten van seriële consoles keerde bij de normale afsluiting niet terug.
 - **Bewijs:** lokale screenshots en DroidVM-log rond 20:29–20:30 CET, plus de modulekeuze in `KernelModuleManager.deviceKmiDir()` van app-build 2930. Er is geen kernelmodule geladen.
 - **Beslissing:** laat Windows draaien met dit profiel. De aangepaste modulemap hoort bij de huidige app-installatie en kan na herinstalleren opnieuw nodig zijn. Laat seriële instellingen ongemoeid zolang de stopfout bij normaal afsluiten niet terugkomt.
+
+### 2026-12-04 — RedMagic NX819J: rotatiebasislijn van het interne Native Display
+
+- **Hypothese:** de drie rijen extra toetsen kunnen in landschapsstand minder dan de vereiste 96 dp voor het Windows-beeld vrijlaten. DroidVM houdt dan de oude gastafmetingen en beeldpositie aan.
+- **Kandidaat en scenario:** ongewijzigd 6144 MiB Gunyah/Neptune-profiel en DroidVM-build 2930, ingebouwd scherm met 520 dpi. Draai logische hoofdweergave van 0 naar 90 graden en terug; controleer beeld direct en na vier seconden. Zet Android-autorotatie daarna terug in de oorspronkelijke stand.
+- **Resultaat:** Android wisselde tussen 1216×2688 en 2688×1216. DroidVM bleef in landschap verbonden op de oude 1280×1776. Slechts een strook van Windows bleef zichtbaar, ook na vier seconden. In portret kwam het volledige beeld terug op dezelfde crosvm-sessie.
+- **Bewijs:** vier lokale schermafbeeldingen en `DisplayViewportController.setArea()` van de gebruikte appbuild. De landscape-strook is circa 221 fysieke pixels hoog, bij 520 dpi minder dan 96 dp.
+- **Beslissing:** test eerst alleen het verbergen van de extra-toetsenrijen; behoud de native GPU-uitvoer en de automatische resolutie-instelling.
