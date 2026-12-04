@@ -3022,3 +3022,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** crosvm initialiseert de Adreno 850 en de pools. Het virtio-GPU-scherm toonde corrupte pixels; de CPU-framebuffer bleef op de Windows-laadanimatie. Herhaalde `CtxDestroy/InvalidContextId` en een `ResourceUnmapBlob`-fout. Na ongeveer 83 s via de socket gestopt, crosvm-exit 0. Android-boot-ID en de onderliggende werkende schijven bleven gelijk. 3D en de Windows-displaydriver zijn niet gevalideerd.
 - **Bewijs:** `/data/local/tmp/codex-gunyah-windows.4nV1HP/{crosvm,serial1,sbsa,kernel-after}.log`, twee lokale framebufferbeelden.
 - **Beslissing:** standaard VirGL/Venus uit laten voor het werkende profiel. Test RAM onafhankelijk. Een volgende GPU-proef moet een concrete afwijking onderzoeken tussen de Fold-renderer/Neptune-configuratie en de RedMagic-stack.
+
+### 2026-12-04 — RedMagic NX819J: Windows-bureaublad bereikt met 6 GiB
+
+- **Hypothese:** 6144 MiB single LEND kan het werkende Windows-profiel met voldoende RAM voor Android starten.
+- **Scenario:** normale Gunyah, 6144 MiB, twee vCPU's, CPU-framebuffer, aparte write-overlay bovenop het werkende profiel.
+- **Resultaat:** 5884 MiB op 2 MiB-folio's voorbereid, Windows 11 Pro-bureaublad om 12:07:02 CET. Android had toen circa 3,9 GiB `MemAvailable`. crosvm stopte met status 0, Android-boot-ID en basisgrootte en mtime bleven gelijk. Dit is een opstartproef met bureaublad, zonder gelijktijdige zware Android-apps.
+- **Bewijs:** `/data/local/tmp/codex-gunyah-windows.5idrMs/{crosvm,serial1,sbsa,kernel-after}.log`, lokale screenshot en `/proc/meminfo`.
+- **Beslissing:** 6 GiB is bruikbaar. Meet één stap hoger op dezelfde bootroute en behoud de hoogste gevalideerde instelling met voldoende ruimte voor Android.
