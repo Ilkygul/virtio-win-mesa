@@ -3382,3 +3382,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de module pakte de relatieve muis automatisch op. Windows ontving de rechtsklik en toonde het videocontextmenu. De toetsenbordshortcut leidde niet tot een vrijgave in de actieve route.
 - **Bewijs:** modulelog voor automatisch overnemen, NexDock-capture met het Windows-videocontextmenu en twee onbeantwoorde testchords.
 - **Beslissing:** gebruik de rechtstreeks waargenomen middelste muisknop als betrouwbare wisselbediening. Behoud automatische vrijgave bij verlaten van Native Display en fysiek loskoppelen.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: dedicated Windows-muis met geverifieerde vrijgave
+
+- **Hypothese:** een muisknop die de helper zelf ontvangt is betrouwbaar voor vrijgeven en hervatten, ook als DroidVM het toetsenbord beheert.
+- **Kandidaat en scenario:** KernelSU-displaymodule v1.4, geïdentificeerde NexDock-relatieve muis, dezelfde draaiende Windows Gunyah GPU-VM. Rechtsklik in Windows. Houd de middelste knop één seconde vast om terug te geven en herhaal om te hervatten. Open en sluit het Android Native Display-menu met aanraking.
+- **Resultaat:** de rechtsklik opende het Windows-videocontextmenu, zonder de Native Display-console te verlaten. Beide langdurige wielknopacties wisselden aantoonbaar tussen Android en Windows. Het openen van het menu gaf de muis automatisch vrij en terugkeer naar Native Display koppelde haar opnieuw. Dezelfde crosvm-PID bleef actief. De Touch-voorkeur bleef op 0.
+- **Bewijs:** NexDock-opname met Windows-contextmenu, ongewijzigde VM-PID 13017 en DroidVMMouse-meldingen van overname en vrijgave rond 22:41–22:42 CET.
+- **Beslissing:** v1.4 behouden. De grab omvat uitsluitend de relatieve NexDock-muisinterface. Multitouch op het aanraakscherm en native Windows-touchpadgestures zijn apart en niet als geslaagd afgetekend. Deze module-update is live getest en omvat geen Android-herstart.
