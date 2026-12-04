@@ -3334,3 +3334,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de aanvraag 2040×784 werd vóór Windows uitgelijnd naar 2048×788. Het bureaublad verscheen zonder diagonale strepen. De kleuren bleven omgewisseld. Het eerste correctiepad kreeg fourcc 0 uit de renderer en liet die waarde door.
 - **Bewijs:** crosvm-scanoutlog en fysieke NexDock-opname direct na het openen, rond 22:03 CET. De Windows-scanout meldt AR24 terwijl de renderer een ontbrekende formatcode 0 teruggeeft.
 - **Beslissing:** behoud de gevalideerde modesetuitlijning. Behandel renderer-fourcc 0 als ontbrekend voor dit profiel en gebruik de door Windows opgegeven AR24-scanoutmetadata in de bestaande kleurconverter.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: juiste AR24-kleuren en uitlijning vóór scanout gevalideerd
+
+- **Hypothese:** bij renderer-fourcc 0 is de AR24-scanoutmetadata de juiste bron voor de kleuren. De eerder gevalideerde breedte-uitlijning voorkomt corrupte scanoutframes.
+- **Kandidaat en scenario:** crosvm 20749920, gebouwd van de bestaande 8db2135-bron. Profielopt-in opgeslagen en gecontroleerd in de draaiende crosvm-omgeving. Normale gaststop en nieuwe Gunyah/Neptune-start, viewer via Game Space openen, volledig scherm, hetzelfde Windows-kleurvenster als de nulmeting.
+- **Resultaat:** de aanvraag 2040×784 werd uitgelijnd naar 2048×788 en 2040×1200 naar 2048×1204 vóór de modeset. De NexDock toont het schermvullende bureaublad zonder diagonale strepen. De rode en blauwe testvlakken zijn terug op hun juiste plaats. Groen en grijs behielden hun gemeten waarden.
+- **Bewijs:** fysieke HDMI-captures en crosvm-log rond 22:06–22:07 CET. RGB-middenpixels na de correctie: rood (255,31,31), groen (31,255,31), blauw (31,31,255), grijs (143,143,143). Voor de correctie waren de rode en blauwe waarden verwisseld. Origineel crosvm en profiel staan in een herstelkopie op het toestel. De werkende patch staat lokaal in `tools/redmagic-droidvm-display/crosvm-native-scanout.patch`.
+- **Beslissing:** behoud deze crosvm-build en de bestaande v1.2-monitorhelper als terugval. De proef omvat een normale VM-herstart op de NexDock, geen Android-herstart, andere monitor of schermkalibratie.
