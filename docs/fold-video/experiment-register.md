@@ -3358,3 +3358,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de module laadde vanzelf en Windows koos 2048×1204 voor de fysieke HDMI-uitvoer van 1920×1200/60 Hz. De modus 2040×1200 werd vóór de modeset uitgelijnd. Eén opname tijdens de omschakeling toonde kort een gedupliceerde strook; de eindsituatie is een schoon schermvullend bureaublad. Rood/groen/blauw/grijs kwamen uit op (255,0,0), (0,255,0), (0,0,255), (128,128,128). Toetsenbordtekst `abc123` kwam in Windows aan en een NexDock-linksklik sloot het testvenster. Cursorbeweging werkte. De NexDock-rechtsklik voerde Android Terug uit en verliet Native Display. Shift+F10 op het NexDock-toetsenbord opende een Windows-contextmenu. Dezelfde crosvm-PID bleef draaien tijdens het opnieuw openen van Native Display.
 - **Bewijs:** nieuw Android-boot-ID, draaiende KernelSU-helper, crosvm-log rond 22:22–22:26 CET, HDMI-captures, RGB-middenpixels en evdev-herkomst voor toetsenbord en muis. Wifi-ADB werd bereikbaar nadat de gebruiker het toestel had ontgrendeld.
 - **Beslissing:** behoud de displayoplossing. Laat Windows schermvullend draaien op de NexDock. De rechtsklik loopt in deze Game Space-route nog als Android Terug.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: Tablet beperkt touch en Game Space geeft muis niet vrij
+
+- **Hypothese:** Tablet-modus reduceert touch tot één absolute aanwijzer. Daarnaast kan Game Space de Android-muis vasthouden terwijl de native viewer Mouse lock aan heeft.
+- **Kandidaat en scenario:** huidige Game Space-sessie met dezelfde draaiende VM en NexDock. Vergelijk de ingestelde modus met de geïnstalleerde Native Display-bron en de Android Pointer Capture-status na een muisklik. Kies Touch via het Native Display-menu.
+- **Resultaat:** de voorkeur stond op Tablet (waarde 2), daarna op Touch (waarde 0). Android bleef bij Mouse lock aan zonder capture. Het USB-touchscreen, touchpad en de relatieve muis zijn afzonderlijke Linux-inputnodes. In de draaiende VM staat de USB-controller uit.
+- **Bewijs:** ADB-voorkeur en inputstatus, Native Display-bron op 4d5e7dce, NexusDock-inputnamen en crosvm-startparameters.
+- **Beslissing:** test de relatieve muis apart via een tijdelijke evdev-capture en de gedocumenteerde native-invoerroute. Behoud Touch voor het aanraakscherm en laat de sessie draaien.
