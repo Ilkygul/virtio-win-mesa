@@ -3206,3 +3206,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de werkende helper koos zelf weer 2048×1204 binnen vijf seconden, terwijl HDMI 1920×1200/60 Hz bleef. De Windows-framebuffer vult de NexDock in Game Space zonder zijbalken. Dezelfde crosvm-PID en 6144 MiB bleven in gebruik. NexDock-toetsenbord, cursorbeweging en linksklik zijn na de resize gecontroleerd.
 - **Bewijs:** lokale vóór/na-capture, crosvm-, HDMI- en helperuitlezing. Tests met geregistreerde en aangepaste Android-uitvoer dekten 1080p, 1366×768, 4K, ultrawide, portret en twee displays. Een gesimuleerde volgorde dekte loskoppelen, opnieuw koppelen en een afgebroken Android-dump. Andere fysieke monitors en een Android-herstart zijn nog niet getest.
 - **Beslissing:** behoud de service op de RedMagic. Gebruik alleen de begrensde, uitgelijnde mode voor gewijzigde monitors. Doe de volgende fysieke hotplug-controle met een tweede scherm zodra dat is aangesloten.
+
+### 2026-12-04 — RedMagic NX819J: 6144 MiB en Native Display hersteld
+
+- **Hypothese:** het schijnbaar stilstaande TianoCore-beeld en de onbereikbare native GPU-console komen van het gewijzigde VM-profiel. Het profiel gebruikte 6400 MiB en had het Virtio-GPU-scherm op VNC en de eenvoudige UEFI-framebuffer op Native Display.
+- **Kandidaat en scenario:** hetzelfde Gunyah/Neptune-profiel en dezelfde QCOW2-keten met 6144 MiB, Native Display voor het Virtio-GPU-scherm en de bestaande netwerk- en audio-opties. Start via de normale DroidVM-VM-pagina en open op het ingebouwde scherm de native Virtio-GPU-console.
+- **Resultaat:** Windows 11 Pro bereikte het bestaande bureaublad. DroidVM meldde Connected en schaalde naar 1280×1776. De QCOW2-keten is leesbaar en de UEFI-variabelen hadden vóór de proef dezelfde hash als het herstelarchief.
+- **Bewijs:** lokale schermafbeeldingen en DroidVM-log rond 20:26–20:27 CET. De Android-displaybackend initieerde op Adreno 850 en de native weergave ontving een Surface voor het GPU-scherm.
+- **Beslissing:** behoud de herstelde configuratie. De modulekiezer toont nog waarschuwingen omdat de APK geen 6.18-map heeft en terugvalt op de meegeleverde modules voor een oudere kernel. Onderzoek gerichte afhandeling daarvan en de eerder gelogde fout bij het sluiten van seriële consoles.
