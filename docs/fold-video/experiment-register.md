@@ -3158,3 +3158,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de HDMI-uitvoer bleef eerst op TianoCore staan; lokale GPU-VNC liet het bestaande Windows-bureaublad zien. Na consolewissel verscheen hetzelfde bureaublad fullscreen op NexDock. De VM bleef op dezelfde PID draaien. Geïnjecteerde testevents via de NexDock-apparaatnodes bevestigden F3 in Verkenner, relatieve muisbeweging en linksklik op Windows. Rechtsklikken stuurde de weergave terug naar de VM-info in zowel Touch als Tablet.
 - **Bewijs:** lokale HDMI- en VNC-schermafbeeldingen, Android-displayrouting, bestaand VM-proces en waarneembare reactie op de NexDock-invoertests.
 - **Beslissing:** gebruik de GPU-console op de externe weergave. Beoordeel een afzonderlijke methode voor de door Game Space onderschepte rechtermuisknop. Houd dit scherm en de externe invoer onderdeel van nieuwe RAM-proeven.
+
+### 2026-12-04 — RedMagic NX819J: rechtermuisknop in Game Space met de NexDock
+
+- **Hypothese:** projectie via DroidVM zelf kan de NexDock-muis rechtstreeks doorgeven en de Game Space-vertaling naar Terug vermijden.
+- **Scenario:** dezelfde GPU-console en draaiende Windows-sessie. Open `Project to external display`, kies `HDMI:NexDock`, en geef DroidVM toegang tot het aangesloten NexDock-USB-apparaat voor de invoerproef. Ga via de toolbar terug naar de werkende Game Space-GPU-console.
+- **Resultaat:** tijdens directe projectie toonde de door Game Space gespiegelde NexDock-weergave de DroidVM-touchpadcontroller. DroidVM telde één USB-toetsenbord en nul USB-muizen. Deze route leverde geen bruikbare verbetering. Terug in de fullscreen GPU-console op de NexDock opende Shift+F10 via het NexDock-toetsenbord wel het Windows-contextmenu. Dezelfde VM-PID bleef draaien.
+- **Bewijs:** lokale HDMI-schermafbeeldingen van USB-detectie, het Windows-contextmenu en de definitieve GPU-weergave. Externe invoer beproefd via de apparaatnodes van de NexDock.
+- **Beslissing:** laat Windows in de fullscreen Virtio-GPU-console van Game Space. Gebruik Shift+F10 voor het contextmenu zolang rechtsklikken via deze Game Space-route als Android Terug eindigt.
