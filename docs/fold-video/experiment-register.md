@@ -3174,3 +3174,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** crosvm accepteerde de wijziging, Windows koos de nieuwe mode en de VNC-framebuffer werd daadwerkelijk 1920×1200. NexDock toonde het huidige Windows-bureaublad. Game Space gebruikt daarnaast een logisch canvas van 2040×1200 dat Android projecteert op de fysieke 1920×1200. In de HDMI-capture bleven daardoor zijranden zichtbaar.
 - **Bewijs:** crosvm `list-displays`, VNC-framebufferformaat, Android DisplayManager en een lokale HDMI-capture. Broncontrole van DroidVM bevestigt dat de VNC-viewport in deze versie geen automatische guest-resize aanroept.
 - **Beslissing:** behoud de bewezen live GPU-modewissel. Test apart of het Game Space-canvas veilig en omkeerbaar op de fysieke HDMI-mode kan worden afgestemd, voordat de monitorvolging wordt geautomatiseerd.
+
+### 2026-12-04 — RedMagic NX819J: Game Space-canvas en fysieke HDMI-modus apart gecontroleerd
+
+- **Hypothese:** tijdelijke WindowManager-instellingen voor het Game Space-mirrorscherm kunnen het 2040×1200-canvas één-op-één op HDMI 1920×1200 projecteren.
+- **Scenario:** bestaande VM op 1920×1200. Overschrijf tijdelijk de virtuele weergave naar 1920×1200 in landschapsstand en controleer ook de fysieke displayoverride en WindowManager-scaling. Lees de werkelijke input-/projectierechthoeken uit.
+- **Resultaat:** de virtuele HDMI-capture werd 1920×1200, maar de werkelijke externe viewport projecteerde op [56,0,1863,1200]. De fysieke override en scaling-switch verwijderden de marge niet. Alle tijdelijke Android-overrides zijn hersteld. WindowServer en VM bleven draaien.
+- **Bewijs:** Android DisplayManager en InputDispatcher geven de fysieke sink van 1920×1200, standaard Game Space-canvas van 2040×1200 en de afwijkende viewport expliciet.
+- **Beslissing:** laat Game Space de Android-projectie beheren. Automatiseer uitsluitend de Windows-mode aan de hand van de fysieke HDMI-mode en behoud proportionele VNC-weergave. Verifieer een echte modewissel als de NexDock een tweede actieve mode accepteert.
