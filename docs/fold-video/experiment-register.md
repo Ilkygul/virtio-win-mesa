@@ -3126,3 +3126,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** spelmenu, landschapsgeometrie, textures, vliegtuig, score en invoer werkten. Meerdere veranderende spelbeelden correct weergegeven en een score gehaald. De Chromium-compositorteller toonde 60,0 fps tijdens de kleine viewport met DevTools. Dit is geen fysieke scherm- of game-engine-FPS-meting op volledige grootte. De browser blokkeerde een oude gemengde advertentierequest, zonder het spel te blokkeren.
 - **Bewijs:** lokale screenshots tijdens vlucht, na invoer en met Chromium-FPS-overlay.
 - **Beslissing:** algemene grafische versnelling en het GPU-profiel behouden. De verbeterde videodecodering staat lokaal in `brave://flags`; verifieer haar opnieuw na een volledige Brave-herstart.
+
+### 2026-12-04 — RedMagic NX819J: YouTube omgevingsmodus uit maakt 480p praktisch vloeiend
+
+- **Hypothese:** YouTubes omgevingsmodus voegt extra compositingwerk toe aan de reeds gecorrigeerde Brave-decodeerroute.
+- **Scenario:** Brave volledig herstart en gewone privéstart zonder opdrachtregelschakelaar, met opgeslagen `Hardware-accelerated video decode = Disabled`. Dezelfde Blender-video op AV1 854×480/30. Alleen YouTubes Ambient mode uitgezet.
+- **Resultaat:** normale kleuren na de herstart bevestigd. Met Ambient mode uit liepen de tellers van 184/951 naar 192/1320 in 12,30 s: 8/369 drops (2,2%) en circa 29,3 weergegeven browserframes per seconde. In hetzelfde filmgedeelte met Ambient mode aan en softwaredecode was dit 164/382 drops (43%). Video bleef op 480p30 en de buffer bleef boven 44 s.
+- **Bewijs:** lokale Stats for nerds-screenshots met beeld en meetintervallen, plus UI-screenshot van de opgeslagen Brave-flag.
+- **Beslissing:** houd Brave-softwaredecode en zet Ambient mode ook uit in het gewone Brave-venster. Handhaaf 480p zolang dit bewegend beeld met correcte kleuren en geringe drops reproduceert.
