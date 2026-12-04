@@ -3078,3 +3078,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** 6908/6908 MiB voorbereiding op 2 MiB-folio's. Gunyah stopte de vCPU tijdens de Windows-boot wegens `ENOMEM` bij gastadres `0x20e780000`. Android en ADB bleven bereikbaar. De afzonderlijke 7 GiB-proef zonder deze extra apparaten slaagde eerder.
 - **Bewijs:** DroidVM-console voor `b63b18f2-a2ed-4800-a39e-371dbe809613` en fout rond 12:30:48 CET.
 - **Beslissing:** herstel de schone CPU-overlay van vóór de proef en houd 7 GiB als eenvoudige terugval zonder toegevoegde I/O. Het 6 GiB GPU-profiel met werkend netwerk en geselecteerde luidspreker blijft de normale optie.
+
+### 2026-12-04 — RedMagic NX819J: 7 GiB ook zonder extra I/O niet herhaalbaar in DroidVM
+
+- **Hypothese:** 7 GiB zonder virtio-netwerk en -geluid boot via de app vanuit een schone CPU-overlay.
+- **Scenario:** herstelde en met `qemu-img check` goedgekeurde CPU-overlay op de zelfstandige basisschijf. Normale Gunyah, 7168 MiB en twee vCPU's, single LEND en CPU-weergave.
+- **Resultaat:** opnieuw 6908/6908 MiB op 2 MiB-folio's. Gunyah gaf `ENOMEM` bij gastadres `0x221430000` en stopte de vCPU. Android bleef bereikbaar. De eerdere directe 7 GiB-proef blijft een eenmalig succes, geen herhaalbare app-instelling.
+- **Bewijs:** DroidVM-console `b63b18f2-a2ed-4800-a39e-371dbe809613` en logtijd 12:32:06 CET.
+- **Beslissing:** stop 7 GiB-proeven na twee app-mislukkingen. Herstel de schone CPU-overlay en controleer 6 GiB in de definitieve app-configuratie. Het bestaande 6 GiB GPU-profiel blijft beschikbaar.
