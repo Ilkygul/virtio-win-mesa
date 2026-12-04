@@ -3070,3 +3070,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Scenario:** losse KernelSU-laadproef terwijl Windows en crosvm gestopt waren. Eén 4 KiB-pagina tweemaal gedeeld gemapt. Separaat een verse 4 KiB-memfd via de module ingesteld, gemapt, beschreven en opnieuw uitgelezen.
 - **Resultaat:** `/dev/gh_unmovable` verscheen als `crw------- root:root`. Beide geheugenpaden werkten. De module is verwijderd, de node verdween en het Android-boot-ID bleef gelijk. Bij de eerste aanroep ontbrak de Python-wrapper voor memfd; met Bionic `memfd_create` kon exact dezelfde moduleproef worden afgerond.
 - **Beslissing:** vervang de eerdere 0666-bouw in de kandidatenmap. Alle vier hostmodules hebben nu een zelfstandige laadproef. Houd ze buiten automatisch laden voor de werkende profielen, die al zonder deze extra modules startten.
+
+### 2026-12-04 — RedMagic NX819J: 7 GiB met extra virtio-apparaten stuit op Gunyah-geheugenfout
+
+- **Hypothese:** 7 GiB met single LEND en de net geteste netwerk- en geluidsapparaten start ook via het CPU-profiel.
+- **Scenario:** de app-start van het 7 GiB Gunyah-profiel met bridge, virtio-geluid en CPU-framebuffer. Windows gebruikte een schrijflaag bovenop de gecontroleerde zelfstandige basis.
+- **Resultaat:** 6908/6908 MiB voorbereiding op 2 MiB-folio's. Gunyah stopte de vCPU tijdens de Windows-boot wegens `ENOMEM` bij gastadres `0x20e780000`. Android en ADB bleven bereikbaar. De afzonderlijke 7 GiB-proef zonder deze extra apparaten slaagde eerder.
+- **Bewijs:** DroidVM-console voor `b63b18f2-a2ed-4800-a39e-371dbe809613` en fout rond 12:30:48 CET.
+- **Beslissing:** herstel de schone CPU-overlay van vóór de proef en houd 7 GiB als eenvoudige terugval zonder toegevoegde I/O. Het 6 GiB GPU-profiel met werkend netwerk en geselecteerde luidspreker blijft de normale optie.
