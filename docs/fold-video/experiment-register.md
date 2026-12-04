@@ -3406,3 +3406,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de aandrukknoppen, tekst en zijbalk beslaan duidelijk minder ruimte en het raster toont meer kaarten. Android geeft op de NexDock circa 1255×738 dp op 260 dpi. De interne ingestelde 442 dpi en fysieke HDMI-density 208 blijven gelijk. De 260-override is live actief. WindowManager schrijft voor deze virtuele weergave geen nieuwe registratie in display_settings.xml, ook na de beschikbare -r-optie.
 - **Bewijs:** lokale vóór- en na-opnamen van DroidDeck, ADB window/display-config en alleen-lezen controle van display_settings.xml.
 - **Beslissing:** behoud 260 dpi voor dit model NexDock. Laat de bestaande RedMagic-displayhelper de standaarddichtheid toepassen bij een nieuwe virtuele Game Space-weergave, met ruimte voor handmatige overrides.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: Game Space-desktopschaal herstelt automatisch
+
+- **Hypothese:** een NexDock-gebonden standaarddichtheid kan bij een nieuw virtueel Game Space-scherm van toepassing worden zonder het ingebouwde scherm of de Windows-VM te wijzigen.
+- **Kandidaat en scenario:** displaymodule v1.5 herkent het aangesloten NexDock en de stabiele Game Space-projectie. Pas alleen op die virtuele weergave 260 dpi toe als er nog geen density-override is. Wis voor de fysieke proef de live override één keer en herstart de displayhelper terwijl DroidDeck op de NexDock zichtbaar is en de Windows-VM uitstaat.
+- **Resultaat:** de module herstelde 260 dpi zelf, circa vier seconden na het starten van de helper. De NexDock-weergave toont weer de compacte DroidDeck-indeling. Het interne scherm behield 442 dpi en de fysieke HDMI-weergave behield 208 dpi.
+- **Bewijs:** DroidVMMonitor-regel voor display 3, density-leescontrole voor display 0, 2 en 3 en lokale HDMI-opname van DroidDeck. De actieve DP-connector en de bestaande Game Space-laag koppelen de toepassing aan de NexDock.
+- **Beslissing:** v1.5 behouden. De live reset en automatische herstelling zijn getest. Een nieuwe fysieke aansluiting of Android-herstart was geen onderdeel van deze proef.
