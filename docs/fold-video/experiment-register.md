@@ -3238,3 +3238,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** Windows veranderde van 1280×2192 naar 3168×720 en terug. In landschap vulde het Windows-beeld weer het volledige beschikbare gebied onder de DroidVM-balk, met één zichtbaar bureaublad. Op de vroege landscape-opname paste de viewer kort nog het oude portretbeeld in de nieuwe ruimte. De geteste frames na de bevestigde moduswissels toonden geen dubbele afbeelding.
 - **Bewijs:** schermafbeeldingen op circa 0,65, 1,75 en 4,75 seconden plus DroidVM/scanout-log rond 20:40–20:41 CET. De voorkeur `display_keyboard_mode=NONE` is door DroidVM opgeslagen.
 - **Beslissing:** instellingen behouden en een nette Windows-afsluiting gevolgd door een volledige DroidVM-start controleren, inclusief beelden rond het koppelen van Native Display en de eerste resolutiewissel.
+
+### 2026-12-04 — RedMagic NX819J: koude start met vroeg geopend Native Display geblokkeerd
+
+- **Hypothese:** na een schone Windows-stop blijft de voorkeur No keyboard actief en werkt het interne Native Display ook wanneer het vroeg in de volgende boot wordt geopend.
+- **Kandidaat en scenario:** behoud 6144 MiB, Native Display met automatische gast-resize en No keyboard. Windows via Start → Shut down afgesloten. Normale DroidVM-Start vanaf STOPPED en Virtio-GPU-console circa twaalf seconden daarna geopend. Schermafbeeldingen en Android-schermopname in portret.
+- **Resultaat:** de oude crosvm eindigde met code 0 en de nieuwe crosvm ging naar RUNNING. Native Display verbond op 1280×720. Tijdens de Windows-boot bleef het videobeeld zwart en raakte de virtio-blk-queue een gelende geheugenpagina (`get_avail_index`, `GuestMemoryRegion`). De app toonde de melding over ontbrekende gastkernfunctionaliteit. Threadnaam onder `/proc/<pid>/task/<tid>/comm` bevestigt virtio-blk. De ontvangen resize-aanvraag leverde in deze sessie geen Windows-scanout van 1280×2192 op.
+- **Bewijs:** DroidVM/virtio-log rond 20:43–20:44 CET, VM-exitstatus 0 van de voorafgaande sessie en lokale schermopname. Causaliteit tussen vroeg openen en de virtio-blk-fout is nog onbewezen.
+- **Beslissing:** herstel de VM en start dezelfde configuratie één keer met een nieuw onderscheidend scenario, waarbij Windows eerst tijd krijgt om zijn drivers te initialiseren voordat de native console wordt geopend.
