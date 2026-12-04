@@ -3230,3 +3230,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** Android wisselde tussen 1216×2688 en 2688×1216. DroidVM bleef in landschap verbonden op de oude 1280×1776. Slechts een strook van Windows bleef zichtbaar, ook na vier seconden. In portret kwam het volledige beeld terug op dezelfde crosvm-sessie.
 - **Bewijs:** vier lokale schermafbeeldingen en `DisplayViewportController.setArea()` van de gebruikte appbuild. De landscape-strook is circa 221 fysieke pixels hoog, bij 520 dpi minder dan 96 dp.
 - **Beslissing:** test eerst alleen het verbergen van de extra-toetsenrijen; behoud de native GPU-uitvoer en de automatische resolutie-instelling.
+
+### 2026-12-04 — RedMagic NX819J: Native Display roteert met verborgen extra toetsen
+
+- **Hypothese:** de normale Native Display-werkruimte wordt groot genoeg voor de automatische gast-resize wanneer de toetsenbalk verborgen is.
+- **Kandidaat en scenario:** via het menu van Native Display de blijvende toetsenbordstand No keyboard gekozen. Auto-resize actief, buiten fullscreen, dezelfde 6144 MiB Gunyah/Neptune-sessie. Op het ingebouwde scherm portret → landschap → portret gedraaid.
+- **Resultaat:** Windows veranderde van 1280×2192 naar 3168×720 en terug. In landschap vulde het Windows-beeld weer het volledige beschikbare gebied onder de DroidVM-balk, met één zichtbaar bureaublad. Op de vroege landscape-opname paste de viewer kort nog het oude portretbeeld in de nieuwe ruimte. De geteste frames na de bevestigde moduswissels toonden geen dubbele afbeelding.
+- **Bewijs:** schermafbeeldingen op circa 0,65, 1,75 en 4,75 seconden plus DroidVM/scanout-log rond 20:40–20:41 CET. De voorkeur `display_keyboard_mode=NONE` is door DroidVM opgeslagen.
+- **Beslissing:** instellingen behouden en een nette Windows-afsluiting gevolgd door een volledige DroidVM-start controleren, inclusief beelden rond het koppelen van Native Display en de eerste resolutiewissel.
