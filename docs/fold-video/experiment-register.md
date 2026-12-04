@@ -2998,3 +2998,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** 3836 MiB met 2 MiB-folio's voorbereid; Gunyah startte, UEFI startte de Windows-loader en de loader meldde opnieuw `0xc0000001`. crosvm stopte met status 0; Android-boot-ID en basisimage bleven gelijk. 4 GiB is bruikbaar tot Windows Boot Manager.
 - **Bewijs:** `/data/local/tmp/codex-gunyah-windows.MaV86A/{serial1,sbsa,crosvm,kernel-after}.log`.
 - **Beslissing:** geen tweede RAM-verhoging om deze bootfout op te lossen. Gebruik nu een aparte overlay op de eerder herstelde TCG-variant met dezelfde 4 GiB Gunyah-configuratie, om de staat van de Windows-disk te isoleren.
+
+### 2026-12-04 — RedMagic NX819J: Windows-bureaublad op normale Gunyah met 4 GiB
+
+- **Hypothese:** de eerder op de RedMagic herstelde Windows-schijf bevat een werkende opstartketen die ook onder Gunyah kan laden.
+- **Scenario:** dezelfde crosvm, 4 GiB met single LEND, twee vCPU's, CPU-framebuffer. Nieuwe QCOW2-overlay bovenop `RedMagic-TCG-Working.qcow2` en aparte UEFI-variabelen. De eerste compatibiliteitspoging stopte vóór de VM-start op file locking in Androids gedeelde opslag; `lock=false` zoals de DroidVM-app standaard gebruikt loste de blokkade op. Geen andere hypervisor gebruikte de schijf.
+- **Resultaat:** UEFI en Windows startten door naar het Windows 11 Pro-bureaublad, zichtbaar om 11:58:48 CET via lokale VNC. Geen `0xc0000001`. Android bleef bereikbaar en crosvm eindigde met status 0. De basiskopie en TCG-hersteloverlay behielden grootte en mtime. De ene niet-ondersteunde virtio-blokaanvraag verhinderde de boot niet.
+- **Bewijs:** `/data/local/tmp/codex-gunyah-windows.cM2atj/{serial1,sbsa,crosvm,kernel-after}.log` en lokaal bureaubladbeeld via VNC. Het bureaubladbeeld bevat gebruikersgegevens en wordt lokaal gehouden.
+- **Beslissing:** bewaar deze Gunyah-start als profiel in DroidVM. Test GPU en meer RAM op een aparte afgeleide schijf.
