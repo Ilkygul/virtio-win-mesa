@@ -3278,3 +3278,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** crosvm bevestigt 384 MiB vaste gast-GPU-reservering en 384 MiB Venus. Windows blijft 5.627.064 KiB bruikbaar RAM rapporteren. De Red Hat VirtIO GPU 3D-controller meldt OK / foutcode 0 en Native Display toont het bureaublad. In deze proef is geen zware 3D-belasting opgewekt.
 - **Bewijs:** gemeten PowerShell-waarden, effectieve crosvm-geheugenregio's en boot-/displaylog rond 21:00–21:01 CET.
 - **Beslissing:** test 6272 MiB VM-RAM met beide GPU-reserveringen op 384 MiB. Zo blijft het geconfigureerde totaal van VM-RAM plus extra virtuele VRAM 6656 MiB, gelijk aan de oorspronkelijke 6144 + 512 MiB.
+
+### 2026-12-04 — RedMagic NX819J: 6272 MiB VM-RAM met beide GPU-pools op 384 MiB
+
+- **Hypothese:** 128 MiB minder extra VRAM maakt plaats voor 128 MiB extra VM-RAM. Met de eerdere Venus-verkleining is de verwachte totale Windows-winst 256 MiB zonder een hoger geconfigureerd totaal van VM-RAM plus extra VRAM.
+- **Kandidaat en scenario:** VM-RAM 6144 → 6272 MiB; Venus en vaste virtuele VRAM beide 384 MiB, SWIOTLB 256 MiB. Zelfde Gunyah/Neptune-profiel en dezelfde Windows-schijf. Normaal afgesloten vanuit Windows, vanuit STOPPED opnieuw gestart en pas na de Windows-boot de native GPU-console geopend. Op het ingebouwde scherm portret → landschap → portret getest.
+- **Resultaat:** Windows meldt 5.758.136 KiB bruikbaar RAM, +128 MiB vergeleken met de voorafgaande proef en +256 MiB ten opzichte van de oorspronkelijke 5.495.992 KiB. GPU-controller OK / foutcode 0. Native Display schakelt stabiel tussen 1280×2192 en 3168×720. Geen nieuwe virtio-blk-fout rond het starten en roteren in deze proef. Zware gamebelasting blijft ongeverifieerd.
+- **Bewijs:** lokale PowerShell- en Native Display-schermafbeeldingen en effectieve crosvm-regio's rond 21:02–21:04 CET. DroidVM leest het opgeslagen profiel; de totale configuratie VM-RAM + extra VRAM is 6656 MiB, zowel vóór als na.
+- **Beslissing:** behoud 6272 / 384 / 384 MiB, laat Windows draaien en bewaar de configuratie van vóór de proef voor herstel.
