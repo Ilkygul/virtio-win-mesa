@@ -3030,3 +3030,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** 5884 MiB op 2 MiB-folio's voorbereid, Windows 11 Pro-bureaublad om 12:07:02 CET. Android had toen circa 3,9 GiB `MemAvailable`. crosvm stopte met status 0, Android-boot-ID en basisgrootte en mtime bleven gelijk. Dit is een opstartproef met bureaublad, zonder gelijktijdige zware Android-apps.
 - **Bewijs:** `/data/local/tmp/codex-gunyah-windows.5idrMs/{crosvm,serial1,sbsa,kernel-after}.log`, lokale screenshot en `/proc/meminfo`.
 - **Beslissing:** 6 GiB is bruikbaar. Meet één stap hoger op dezelfde bootroute en behoud de hoogste gevalideerde instelling met voldoende ruimte voor Android.
+
+### 2026-12-04 — RedMagic NX819J: 7 GiB Gunyah tot Windows en gecontroleerd afsluiten
+
+- **Hypothese:** 7168 MiB kan via één LEND-parcel starten terwijl Android bruikbaar en bereikbaar blijft.
+- **Scenario:** normale Gunyah, 7168 MiB en twee vCPU's, CPU-framebuffer en verse overlay op het werkende profiel. Vanuit Windows System Information en PowerShell geopend en daarna `shutdown.exe /s /t 0` uitgevoerd.
+- **Resultaat:** 6908 MiB op 2 MiB-folio's voorbereid, Windows-bureaublad en invoer werkten. Windows rapporteerde `CsTotalPhysicalMemory=7238508544` bytes (6,74 GiB). Android hield ongeveer 2,9 GiB `MemAvailable` bij deze proef. De enige crosvm stopte na de Windows-shutdown met status 0. Het boot-ID en de onderliggende schijfcontrole bleven gelijk. In dit profiel zonder virtio-GPU vond Windows geen aanwezig PnP-apparaat in de klasse Display.
+- **Bewijs:** `/data/local/tmp/codex-gunyah-windows.LrhIsC/{crosvm,serial1,sbsa,kernel-after}.log`, Android-geheugenmetingen en lokale schermafbeeldingen.
+- **Beslissing:** stel 7 GiB in voor het bruikbare app-profiel en test het via de app. Op basis van circa 2,9 GiB resterend hostgeheugen verhoog ik RAM nu niet verder. Houd de aanvullende GPU-kandidaat gescheiden.
