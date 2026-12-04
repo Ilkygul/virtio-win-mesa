@@ -3326,3 +3326,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de opname toont blauw, groen, rood, grijs. Linux/Android-kleurinstellingen en de Windows-driver zijn voor deze meting niet gewijzigd.
 - **Bewijs:** lokale HDMI-capture rond 21:53 CET. De crosvm-log volgt voor de desktop de CPU-weg `transfer_read` en meldt een AR24-scanout. De afbeelding bevat al de rood/blauw-verwisseling.
 - **Beslissing:** test een omkeerbare, profielgebonden correctie in het crosvm-readbackpad. Onderschep onuitgelijnde resizes vóór ze aan Windows worden aangeboden, terwijl de displaymodule de aangesloten monitor blijft volgen.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: uitlijning vóór modeset werkt, ontbrekende kleurmetadata gevonden
+
+- **Hypothese:** 64-pixeluitlijning van de gastbreedte vóór de modeset voorkomt de strepen. Een profielgebonden kleurcorrectie in de CPU-readback kan de verwisseling herstellen.
+- **Kandidaat en scenario:** crosvm 480209b9, gebouwd van de bestaande 8db2135-bron. Activeer alleen in het RedMagic Windows Gunyah/Neptune-profiel en start Windows na een normale gaststop. Open de Virtio-GPU-console opnieuw via Game Space en zet de viewer volledig scherm.
+- **Resultaat:** de aanvraag 2040×784 werd vóór Windows uitgelijnd naar 2048×788. Het bureaublad verscheen zonder diagonale strepen. De kleuren bleven omgewisseld. Het eerste correctiepad kreeg fourcc 0 uit de renderer en liet die waarde door.
+- **Bewijs:** crosvm-scanoutlog en fysieke NexDock-opname direct na het openen, rond 22:03 CET. De Windows-scanout meldt AR24 terwijl de renderer een ontbrekende formatcode 0 teruggeeft.
+- **Beslissing:** behoud de gevalideerde modesetuitlijning. Behandel renderer-fourcc 0 als ontbrekend voor dit profiel en gebruik de door Windows opgegeven AR24-scanoutmetadata in de bestaande kleurconverter.
