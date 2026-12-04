@@ -3094,3 +3094,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** 5884 MiB op 2 MiB-folio's voorbereid en Windows 11 Pro-bureaublad bereikt. Android had ongeveer 3,6 GiB `MemAvailable`. Windows is via de gast afgesloten. Beide RedMagic-profielen bleven in de app geregistreerd op 6144 MiB en stonden na de proef op `STOPPED`. Geen nieuwe kernelpanic. Alle vier de kandidaten in de RedMagic-map slagen voor de SHA-256-controle.
 - **Bewijs:** DroidVM-console `b63b18f2-a2ed-4800-a39e-371dbe809613`, werkend bureaublad, overgang naar `STOPPED` om 12:35:24 CET en apparaatcontrole van de modulechecksums.
 - **Beslissing:** gebruik `Windows 11 RedMagic (Gunyah GPU)` voor normaal gebruik, met `Windows 11 RedMagic (Gunyah)` als CPU-terugval. Langdurige 3D- en videobelasting zijn open. De Fold-VM is intact.
+
+### 2026-12-04 — RedMagic NX819J: Verkenner, Instellingen en echte audio-uitvoer op Neptune
+
+- **Hypothese:** het bestaande 6 GiB Gunyah GPU-profiel kan de normale Windows-interface weergeven en geluid tot Android afspelen.
+- **Scenario:** geregistreerd GPU-profiel met onge wijzigde renderer. Verkenner Home en Downloads, Instellingen Home, Systeem en Geluid. Windows-speakerproef op XCB VirtIO (32 bit, 48 kHz), tegelijk lokale Android-intern-audio-opname met scrcpy playback-duplication.
+- **Resultaat:** normale systeem- en mapiconen, teksten en knoppen waren zichtbaar. Na een koude start was Verkenner Home na ongeveer 3 s nog deels leeg en verscheen daarna volledig. Een reeds geopende lokale mapwisseling naar Downloads was zichtbaar in de korte opname erna. Instellingen liet eerst het opstartlogo zien en hertekende Home, Systeem en Geluid correct. De Windows-testtoon kwam aantoonbaar in Android aan: opname in rust piek -91 dBFS, tijdens testtoon -0,1 dBFS, met Android-route `AUDIO_DEVICE_OUT_SPEAKER`. ADB was bereikbaar tijdens schermvergrendeling.
+- **Bewijs:** lokale schermbeelden en korte testtoonopname in de RedMagic-proefmap, plus het Android-audioroutelog. 
+- **Beslissing:** behoud de audio-instellingen. Meet browserbeelden en interactie afzonderlijk om de zichtbare initiële wachttijd en eventuele afspeelproblemen te lokaliseren.
