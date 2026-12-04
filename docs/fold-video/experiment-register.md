@@ -3006,3 +3006,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** UEFI en Windows startten door naar het Windows 11 Pro-bureaublad, zichtbaar om 11:58:48 CET via lokale VNC. Geen `0xc0000001`. Android bleef bereikbaar en crosvm eindigde met status 0. De basiskopie en TCG-hersteloverlay behielden grootte en mtime. De ene niet-ondersteunde virtio-blokaanvraag verhinderde de boot niet.
 - **Bewijs:** `/data/local/tmp/codex-gunyah-windows.cM2atj/{serial1,sbsa,crosvm,kernel-after}.log` en lokaal bureaubladbeeld via VNC. Het bureaubladbeeld bevat gebruikersgegevens en wordt lokaal gehouden.
 - **Beslissing:** bewaar deze Gunyah-start als profiel in DroidVM. Test GPU en meer RAM op een aparte afgeleide schijf.
+
+### 2026-12-04 — RedMagic NX819J: bevestigd via het normale DroidVM-profiel
+
+- **Hypothese:** een apart DroidVM-profiel kan de bewezen Gunyah-opstart vanaf de herstelde Windows-schijf reproduceren via de app.
+- **Scenario:** `Windows 11 RedMagic (Gunyah)`, normale Start-knop, 4 GiB, twee vCPU's, single LEND, een permanente RedMagic-overlay en eigen UEFI-variabelen. DroidVM Native Display op 1280×720 met de eenvoudige framebuffer.
+- **Resultaat:** het Windows 11-bureaublad verscheen via Native Display. Schermtik opende het Windows-startmenu. Afsluiten via het Windows-menu stopte de enige crosvm na de shutdown en DroidVM meldde `STOPPED` om 12:03:15 CET. Het werkende profiel staat naast de vorige VM-registratie.
+- **Bewijs:** DroidVM-daemon- en console-uitvoer voor `b63b18f2-a2ed-4800-a39e-371dbe809613`; gerenderde desktop en invoer lokaal bevestigd.
+- **Beslissing:** gebruik dit profiel als terugval voor display en bewaar het tijdens de GPU- en RAM-proeven.
