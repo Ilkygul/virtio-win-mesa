@@ -3262,3 +3262,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** afsluiting code 0. De nieuwe Windows-sessie haalde het bureaublad, wijzigde naar 1280×2192, draaide naar 3168×720 en terug naar 1280×2192. In de bemonsterde rotatiebeelden geen dubbel bureaublad. Tijdens de overgang is kort een zwart of passend oud beeld zichtbaar. Na deze normale stop/start geen nieuwe beschermde virtio-blk-fout.
 - **Bewijs:** Windows-shermafbeeldingen en DroidVM-log rond 20:49–20:50 CET, met vier vroege afbeeldingen per draairichting en een stabiele eindafbeelding.
 - **Beslissing:** No keyboard en auto-resize behouden. Windows draait in de native GPU-console. Vroeg openen tijdens de boot blijft onbewezen als betrouwbaar scenario, gezien de eerdere gastfout. Wijzig daarvoor geen Windows-drivers of geheugeninstellingen zonder een afzonderlijke test.
+
+### 2026-12-04 — RedMagic NX819J: Venus-hostpool 384 MiB geeft Windows 128 MiB extra
+
+- **Hypothese:** 512 → 384 MiB voor de Venus-hostpool levert bij dezelfde totale crosvm-geheugentoekenning 128 MiB extra zichtbaar RAM op in Windows.
+- **Kandidaat en scenario:** wijzig alleen `gpu_venus_pool_mb` naar 384. Gunyah/Neptune, VM-RAM 6144 MiB, virtuele VRAM en vaste prealloc 512 MiB en SWIOTLB 256 MiB behouden. Werkende Windows-sessie normaal afgesloten, profiel via een nieuwe DroidVM-daemon gestart en de native GPU-console geopend nadat Windows kon opstarten.
+- **Resultaat:** `Win32_OperatingSystem.TotalVisibleMemorySize` stijgt van 5.495.992 naar 5.627.064 KiB (+131.072 KiB, exact 128 MiB). De Red Hat VirtIO GPU 3D-controller meldt OK / foutcode 0. Het bestaande bureaublad verschijnt via Native Display op 1280×2192.
+- **Bewijs:** Windows PowerShell en effectieve crosvm-reserveringen rond 20:57–20:58 CET. Eerste poging brak af voordat crosvm startte doordat de achtergrondservice uit stond; starten van de dienst via DroidVM herstelde dit.
+- **Beslissing:** 384 MiB Venus behouden. Test vervolgens alleen virtuele VRAM en de bijbehorende vaste prealloc samen op 384 MiB, met gast-RAM nog op 6144 MiB.
