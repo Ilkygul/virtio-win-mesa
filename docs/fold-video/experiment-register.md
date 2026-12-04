@@ -3054,3 +3054,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** Windows-bureaublad en toetsenbord werkten. Windows meldt de aanwezige `Red Hat VirtIO GPU 3D controller` als `OK`. DXVK registreerde Qualcomm Adreno 850 en maakte een D3D11-device aan op feature level 11.1. Android hield circa 2,7 GiB `MemAvailable` bij deze sessie. Windows-shutdown zette het profiel terug op `STOPPED`. Rendererlog bevatte nog `InvalidContextId` en `ResourceUnmapBlob`. De profielbasis van 44,6 GiB is gecontroleerd met `qemu-img check`; CPU- en GPU-profiel hebben afzonderlijke overlays en UEFI-variabelen.
 - **Bewijs:** DroidVM-daemon- en console-uitvoer voor `c2848d2e-f3ac-46fa-8d30-225f5759f398`, privé DXVK-rendererlog en lokale PnP-schermafbeelding.
 - **Beslissing:** behoud 6 GiB voor GPU en 7 GiB voor de CPU-framebuffer. Controleer luidspreker- en netwerkaanbod afzonderlijk, zodat een extra apparaat het bewezen GPU-profiel niet onnodig blokkeert.
+
+### 2026-12-04 — RedMagic NX819J: virtio-netwerk en audio-uitvoer in het GPU-profiel
+
+- **Hypothese:** de werkende Gunyah/Neptune-configuratie kan met het bestaande RedMagic-netwerk en een virtio-luidspreker blijven opstarten.
+- **Scenario:** normale DroidVM GPU-start met 6 GiB, dezelfde overlay na een schone shutdown, RedMagic-bridge en AAudio-luidspreker. Van de GPU-overlay en de UEFI-variabelen is vooraf een terugvalkopie gemaakt.
+- **Resultaat:** Windows bereikte het virtio-GPU-bureaublad. `Red Hat VirtIO Ethernet Adapter #3` meldde `Up`, DHCP leverde `192.168.66.128` en Windows kreeg twee van twee antwoorden van de lokale gateway met maximaal 1 ms. Windows selecteerde `Speakers (5- XCB VirtIO Audio Device)` als uitvoer. Er is geen microfoon toegevoegd. Hoorbare weergave is niet beoordeeld.
+- **Bewijs:** lokale screenshots van PowerShell en het geluidsuitvoermenu, Linux-bridgebuur van de test-VM en console-uitvoer voor `c2848d2e-f3ac-46fa-8d30-225f5759f398`. USB-ADB en wifi-ADB bleven bereikbaar tijdens de normale schermvergrendeling.
+- **Beslissing:** laat netwerk en luidspreker in het bewezen 6 GiB GPU-profiel staan. Test de laatste hostmodule afzonderlijk van de VM, zonder automatisch laden.
