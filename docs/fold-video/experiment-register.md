@@ -2974,3 +2974,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Scenario:** losse USB-ADB-laadproef met `pool_want=0 pool_want_with_cma=0 refill_enable=0 boot_acquire=0 disable_kapi=kallsyms_lookup_name`, meerdere korte processen laten stoppen, parameters uitlezen en de module verwijderen.
 - **Resultaat en bewijs:** kerneluptime 526–530 s, zelfde boot-ID. `hooks: serve=1 create=1 destroy=1 reclaim=1 exit=1 free=1`, `pool_total=0`, `active_vms=0`, `/dev/gh_pinprobe ready`, `unloaded`. ADB bleef beschikbaar. Geen Windows-sessie gestart.
 - **Beslissing:** de CFI-correctie is op het toestel bevestigd. Voor een volgende start eerst de eerdere Gunyah-fout bij VM-start lokaliseren en alleen een test met een gewijzigde, onderbouwde configuratie doen op de RedMagic-kopie.
+
+### 2026-12-04 — RedMagic NX819J: Gunyah met 2 GiB en één LEND-parcel
+
+- **Hypothese:** gecontroleerd voorbereiden en minder LEND-parcels gebruiken geeft een stabielere basis dan de eerdere Windows-start met `chunked`. Het eerdere Android-log bevat bij terugname code 111 (`ERROR_MEMDB_NOT_OWNER`, zie [Gunyah API](https://github.com/quic/gunyah-hypervisor/blob/develop/docs/api/gunyah_api.md#errors)). [De crosvm-implementatie](https://github.com/Droid-VM/crosvm/commit/2231220575) laat `single` als aparte variant toe.
+- **Kandidaat en scenario:** meegeleverde DroidVM-crosvm, normale Gunyah-configuratie met `protected-vm-without-firmware`, 2048 MiB en één vCPU, `--hugepages --prepare-lend-mthp-mode single`, UEFI zonder Windows-schijf. Na 36 s stop via de besturingssocket.
+- **Resultaat:** 1984/1984 MiB op 2 MiB-pagina's, lock en backing-verificatie geslaagd, Gunyah-VM ingericht. crosvm stopte met status 0, Android bleef op hetzelfde boot-ID, geen fout bij geheugenterugname in de kerneluitvoer. De firmware-uitvoer op de gebruikte SBSA-seriële poort bleef leeg. Bereiken van de UEFI Boot Manager is dus niet vastgesteld. De kernel meldde een ontbrekende herstel-VM voor de test-VM-ID na de stop.
+- **Bewijs:** `/data/local/tmp/codex-gunyah-single.dVJmAW/{crosvm,uefi,kernel-before,kernel-after}.log`.
+- **Beslissing:** test vervolgens één afgeleide Windows-schijf met dezelfde geheugenstrategie en de legacy-seriële poort plus beeld. De VM op de Fold en de basisschijf op de RedMagic blijven behouden.
