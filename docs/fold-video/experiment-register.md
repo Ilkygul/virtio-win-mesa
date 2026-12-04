@@ -3182,3 +3182,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de virtuele HDMI-capture werd 1920×1200, maar de werkelijke externe viewport projecteerde op [56,0,1863,1200]. De fysieke override en scaling-switch verwijderden de marge niet. Alle tijdelijke Android-overrides zijn hersteld. WindowServer en VM bleven draaien.
 - **Bewijs:** Android DisplayManager en InputDispatcher geven de fysieke sink van 1920×1200, standaard Game Space-canvas van 2040×1200 en de afwijkende viewport expliciet.
 - **Beslissing:** laat Game Space de Android-projectie beheren. Automatiseer uitsluitend de Windows-mode aan de hand van de fysieke HDMI-mode en behoud proportionele VNC-weergave. Verifieer een echte modewissel als de NexDock een tweede actieve mode accepteert.
+
+### 2026-12-04 — RedMagic NX819J: fysieke HDMI-mode is een veiliger bron dan Game Space-breedte
+
+- **Hypothese:** 2040×1200, gelijk aan de gecorrigeerde Game Space-canvasmaat, kan de resterende zijmarges verwijderen.
+- **Scenario:** dezelfde draaiende GPU-console; vergelijk de fysieke HDMI-mode 1920×1200 met de door Android als `FLAG_ANISOTROPY_CORRECTION` gemarkeerde 2040×1200 en stuur kort die tweede maat als Windows-mode.
+- **Resultaat:** de VNC-framebuffer werd 2040×1200 maar het beeld vertoonde diagonale beeldcorruptie. Terugzetten naar 1920×1200 herstelde Windows-beeld meteen en behield de sessie. De oorzaak van de corruptie is niet geïsoleerd.
+- **Bewijs:** fysieke HDMI-active-mode, VNC-framebufferformaten en lokale screenshots vóór/tijdens/na de resize.
+- **Beslissing:** volg fysieke modes, begrens de guest-pixelbelasting en kies conservatief een breedte deelbaar door 64 pixels. Laat Game Space zijn eigen canvas beheren. Geen 2040×1200 als automatisch doel.
