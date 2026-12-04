@@ -3286,3 +3286,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** Windows meldt 5.758.136 KiB bruikbaar RAM, +128 MiB vergeleken met de voorafgaande proef en +256 MiB ten opzichte van de oorspronkelijke 5.495.992 KiB. GPU-controller OK / foutcode 0. Native Display schakelt stabiel tussen 1280×2192 en 3168×720. Geen nieuwe virtio-blk-fout rond het starten en roteren in deze proef. Zware gamebelasting blijft ongeverifieerd.
 - **Bewijs:** lokale PowerShell- en Native Display-schermafbeeldingen en effectieve crosvm-regio's rond 21:02–21:04 CET. DroidVM leest het opgeslagen profiel; de totale configuratie VM-RAM + extra VRAM is 6656 MiB, zowel vóór als na.
 - **Beslissing:** behoud 6272 / 384 / 384 MiB, laat Windows draaien en bewaar de configuratie van vóór de proef voor herstel.
+
+### 2026-12-04 — RedMagic NX819J: CPU-kopie gemeten tijdens vensterbeweging
+
+- **Hypothese:** CPU-framekopieën kunnen bij gebruik van Native Display voldoende CPU-tijd kosten om een korte GPU-blit-proef te rechtvaardigen.
+- **Kandidaat en scenario:** bestaand Gunyah-profiel met 6272 MiB en 384/384 MiB GPU-pools, interne display 1280×2192, native GPU-scanout met transportcap CPU. Zeven seconden simpleperf op de actieve `v_gpu`-thread tijdens herhaald heen-en-weer slepen van één Verkenner-venster.
+- **Resultaat:** 1546 samples, nul verloren, 3,436 seconden gebruikers-CPU in 7,004 seconden wandtijd. `copy_from_frame` 89,59% en `__memcpy_aarch64_nt` 8,93% van de samples. Dit onderbouwt kopieerkosten van ongeveer een halve CPU-kern. De aanvankelijk geselecteerde SurfaceFlinger-laag gaf te weinig timestamps voor een betrouwbare uitspraak over geleverde beelden.
+- **Bewijs:** simpleperf en DroidVM-log van de huidige run, plus lokale screenshots boven het interne scherm.
+- **Beslissing:** test één keer de gebundelde GPU-blit-provider als die beschikbaar is. Controleer het effectieve transport en vergelijk dezelfde korte beweging. Herstel CPU-kopie bij incompatibiliteit of een ontbrekende verbetering.
