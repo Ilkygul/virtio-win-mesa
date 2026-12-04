@@ -3366,3 +3366,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de voorkeur stond op Tablet (waarde 2), daarna op Touch (waarde 0). Android bleef bij Mouse lock aan zonder capture. Het USB-touchscreen, touchpad en de relatieve muis zijn afzonderlijke Linux-inputnodes. In de draaiende VM staat de USB-controller uit.
 - **Bewijs:** ADB-voorkeur en inputstatus, Native Display-bron op 4d5e7dce, NexusDock-inputnamen en crosvm-startparameters.
 - **Beslissing:** test de relatieve muis apart via een tijdelijke evdev-capture en de gedocumenteerde native-invoerroute. Behoud Touch voor het aanraakscherm en laat de sessie draaien.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: afzonderlijke relatieve muis doorgestuurd
+
+- **Hypothese:** alleen de fysieke relatieve NexDock-muis via evdev aan de Windows-VM geven, omzeilt Game Space bij beweging en muisknoppen.
+- **Kandidaat en scenario:** tijdelijke, automatisch vrijgevende EVIOCGRAB op alleen de NexDock-muisinterface. Stuur relatieve evdev-events naar de bestaande DroidVM Native Display-muisroute (kanaal 2). De Gunyah Windows-VM, Game Space en de USB-configuratie bleven actief.
+- **Resultaat:** de rechtsklik op het Windows-videovenster opende het videocontextmenu binnen Windows. Game Space bleef in de Native Display-console. De Android-muisaanwijzer was in deze opname weg, de Windows-aanwijzer was zichtbaar. Na afloop is de inputnode vrijgegeven. Touchpad en touchscreen waren buiten deze grab.
+- **Bewijs:** lokale NexDock-capture, actieve VMNativeDisplayActivity op het externe scherm en log met knop 273 neer/op en drie afgeleverde events.
+- **Beslissing:** integreer deze muisroute alleen voor de geïdentificeerde NexDock, de Gunyah GPU-VM en het voorgrondvenster van Native Display. Voeg een vrijgave met Ctrl+Alt+L toe.
