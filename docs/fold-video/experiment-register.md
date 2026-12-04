@@ -3118,3 +3118,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** veranderende filmbeelden met normale kleuren verschenen. In 12,73 s liep de teller van 141/913 naar 305/1295: 164/382 (43%) gedropt, ongeveer 17 berekende niet-gedropte frames/s. Baseline had 157/251 (63%) drops en groen/zwart. Kleur is hersteld, video blijft schokken. De buffer bleef boven 42 s.
 - **Bewijs:** twee lokale Stats for nerds-schermafbeeldingen met normaal beeld, dezelfde codec en resolutie.
 - **Beslissing:** behoud de gerichte decode-instelling als Brave die via flags aanbiedt. Meet game en tegelijk host/guestbelasting. Test hoogstens één gerichte CPU- of presentatievariant als uit de meting een concrete aanleiding blijkt.
+
+### 2026-12-04 — RedMagic NX819J: SWOOOP speelbaar in Brave
+
+- **Hypothese:** 3D-gameplay blijft bruikbaar als alleen de videodecodering in Brave naar software gaat.
+- **Scenario:** PlayCanvas SWOOOP in Brave op het 6 GiB Gunyah GPU-profiel. Meerdere vluchten en herstarts met toetsenbord/muis. Normale spelweergave en apart Chromium-FPS-overlay tijdens vlucht met DevTools zichtbaar.
+- **Resultaat:** spelmenu, landschapsgeometrie, textures, vliegtuig, score en invoer werkten. Meerdere veranderende spelbeelden correct weergegeven en een score gehaald. De Chromium-compositorteller toonde 60,0 fps tijdens de kleine viewport met DevTools. Dit is geen fysieke scherm- of game-engine-FPS-meting op volledige grootte. De browser blokkeerde een oude gemengde advertentierequest, zonder het spel te blokkeren.
+- **Bewijs:** lokale screenshots tijdens vlucht, na invoer en met Chromium-FPS-overlay.
+- **Beslissing:** algemene grafische versnelling en het GPU-profiel behouden. De verbeterde videodecodering staat lokaal in `brave://flags`; verifieer haar opnieuw na een volledige Brave-herstart.
