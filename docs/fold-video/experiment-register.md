@@ -3342,3 +3342,11 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 - **Resultaat:** de aanvraag 2040×784 werd uitgelijnd naar 2048×788 en 2040×1200 naar 2048×1204 vóór de modeset. De NexDock toont het schermvullende bureaublad zonder diagonale strepen. De rode en blauwe testvlakken zijn terug op hun juiste plaats. Groen en grijs behielden hun gemeten waarden.
 - **Bewijs:** fysieke HDMI-captures en crosvm-log rond 22:06–22:07 CET. RGB-middenpixels na de correctie: rood (255,31,31), groen (31,255,31), blauw (31,31,255), grijs (143,143,143). Voor de correctie waren de rode en blauwe waarden verwisseld. Origineel crosvm en profiel staan in een herstelkopie op het toestel. De werkende patch staat lokaal in `tools/redmagic-droidvm-display/crosvm-native-scanout.patch`.
 - **Beslissing:** behoud deze crosvm-build en de bestaande v1.2-monitorhelper als terugval. De proef omvat een normale VM-herstart op de NexDock, geen Android-herstart, andere monitor of schermkalibratie.
+
+### 2026-12-04 — RedMagic NX819J / NexDock: Android-herstart ingezet, opnieuw verbinden nog nodig
+
+- **Hypothese:** na een Android-herstart laadt het RedMagic-profiel weer crosvm 20749920 met de scanoutcorrectie en kan de Game Space-route op de NexDock worden hervat met correcte kleuren en externe invoer.
+- **Kandidaat en scenario:** behoud de gevalideerde configuratie en de aangesloten NexDock. Sluit Windows vanuit de gast normaal af en herstart daarna alleen de RedMagic via ADB.
+- **Resultaat:** Windows stopte netjes, crosvm eindigde met code 0 en ADB accepteerde de herstart. Een nieuwe ADB-sessie op de RedMagic was tijdens de eerste controles nog niet bereikbaar. Game Space, kleurvlakken en USB-invoer wachten op toegang na de herstart.
+- **Bewijs:** Windows/gast-stoplog rond 22:10 CET, afgesloten crosvm-proces en ADB-inventaris na de herstartopdracht.
+- **Beslissing:** laat de NexDock aangesloten. Hervat de test zodra het toestel na de herstart weer toegankelijk is.
