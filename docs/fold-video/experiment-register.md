@@ -3436,3 +3436,9 @@ Na de eerste ontgrendeling gaf Androids bewaarde `SYSTEM_LAST_KMSG` de exacte CF
 **Vergelijking.** In dit ene gepaarde meetvenster was het gemiddelde verbruik met wifi uit circa 83–87% lager en daalde het aantal wifi-gerelateerde suspendfouten van 13 naar 0. De wifi-stand beïnvloedt zowel de netwerkstack als netwerkgebonden achtergrondtaken. De volledige Doze- en kernelmetingen laten een groot slaapverschil zien. Dit bepaalt de oorzaak niet op app- of driverniveau. Bij een herhaling kan een tijdelijke wakelock uitsluitend rond de einduitlezing de laadmeter aan het klokmerk binden.
 
 **Aanvullende RedMagic-proef.** Een 180 s lokale trace bond 168 timeractivaties aan `timerfd_resume_work`, alle binnen 5 ms na het hervatten van de kernel. Android `AlarmManager` verwerkte de overgrote meerderheid. Een gerichte herhaling van 90 s vond 1373 ontvangsten van het Qualcomm-modemsubysteem via GLINK en QRTR. Alle 1248 geregistreerde activaties van `qrtr_ws` volgden binnen 1 ms na zo'n ontvangst. De RedMagic stond in vliegtuigmodus. De bron is herleid tot het interne modempad. Het energieaandeel en de reden dat de firmware de berichten stuurt zijn uit deze trace niet af te leiden. Beide trace-instanties zijn verwijderd.
+
+## 7 december 2026 — Ingebouwde energiebesparing op de Fold
+
+Samsung rapporteert ADPS als niet ondersteund op deze Fold-build. Voor deze omkeerbare vergelijking wordt de ingebouwde energiebesparing getest met wifi aan en het scherm uit. Elke arm duurt twee uur met twee lokale rootmomentopnamen.
+
+**Eerste arm, energiebesparing aan.** Stroom uit de laadmeter gemiddeld 50.4 mA in 7200.0 s, met -0.0% kernel-suspend. De kernel telde 0 mislukte suspendpogingen. De looptijd en schermtijd voldeden aan de toets. De referentiearm gebruikt daarna de oorspronkelijke stand met energiebesparing uit.
